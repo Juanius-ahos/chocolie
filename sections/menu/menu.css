@@ -1,0 +1,66 @@
+/* The phone menu. Ghady, 2026-12-14: "the menu should open like the same transition as the chocolate melt it should also
+   have the white / beinge background color and not the blue". Chocolate runs down from the top of the screen and off its
+   bottom, and leaves the menu behind it on the page's own cream; a glaze stays along the top, as on the Commander button,
+   and carries the name and the cross. Closing pours again and leaves the page. The movement is menu.js.
+   Bottom to top: the cream page in its sliding window, the pour (canvas), the resting glaze, the name and the cross.
+   Loaded after site.css, whose .sheet is the old blue one (the real pages still use it). */
+.sheet{background:none;color:var(--ink);--fg:var(--ink);--ring:var(--ink);padding:0;opacity:1;transition:none;overflow:hidden;touch-action:none;
+  height:calc(100% + var(--under));-webkit-tap-highlight-color:transparent}   /* it runs on under Safari's bar, as the landing does */
+.sheet[open]{display:block}
+.sheet *{touch-action:none}
+.sheet :focus-visible{outline-color:var(--ink)}
+.sheet__pan{position:absolute;z-index:-2;inset:0;overflow:hidden}
+.sheet__in{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--paper);
+  padding:calc(var(--hdr-h) + 3.4rem) var(--gutter) calc(var(--under) + 2rem + env(safe-area-inset-bottom))}
+.sheet__choc{position:absolute;z-index:-1;left:0;top:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
+.sheet__glaze{position:absolute;z-index:1;left:0;top:0;width:100%;height:12rem;overflow:visible;pointer-events:none;max-width:none;filter:drop-shadow(0 9px 9px rgba(74,32,10,.2))}
+.is-pouring .sheet__pan,.is-pouring .sheet__in,.is-pouring li,.is-pouring .sheet__foot{will-change:transform}
+.sheet:focus{outline:none}
+
+/* its plain chocolate goes under the glaze and what it carries goes over it, so it must not become a layer of its own */
+.sheet__top{position:absolute;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 4.3rem);padding:calc(env(safe-area-inset-top) + .6rem) var(--gutter) 0;
+  background:#8a3d17;display:flex;align-items:center;justify-content:space-between;color:var(--cream);--ring:var(--cream)}
+.sheet__top :focus-visible{outline-color:var(--cream)}
+.sheet__top>*{position:relative;z-index:2}
+.sheet__top .mark{order:-1}
+/* Fermer sits exactly where Menu was, and its two lines cross */
+.sheet__close{position:relative;top:auto;right:auto;display:inline-flex;align-items:center;gap:.6rem;min-height:2.8rem;padding:0 1.15rem;border-radius:999px;background:var(--cream);color:var(--ink);transition:scale .35s cubic-bezier(.2,1.5,.4,1)}
+.sheet__close i{display:grid;gap:5px;width:22px}
+.sheet__close i::before,.sheet__close i::after{content:"";height:1.5px;background:currentColor;border-radius:2px;transition:transform .55s var(--ease)}
+.sheet.is-open .sheet__close i::before{transform:translateY(3.25px) rotate(45deg)}
+.sheet.is-open .sheet__close i::after{transform:translateY(-3.25px) rotate(-45deg)}
+.sheet__close:active{scale:.88;transition-duration:.08s}
+
+/* the words: chocolate draws a line under the one you touch */
+.sheet nav{margin:auto 0}
+.sheet ul{gap:.15rem;justify-items:start}
+.sheet a.big{position:relative;display:inline-block;padding:.12em 0 .16em;color:var(--ink);transition:color .3s var(--ease)}
+.sheet a.big::after{content:"";position:absolute;left:0;right:0;bottom:.1em;height:.07em;border-radius:1em;background:var(--choc);
+  transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.sheet a.big:active,.sheet a.big:focus-visible{color:var(--choc)}
+.sheet a.big:active::after,.sheet a.big:focus-visible::after{transform:scaleX(1);transform-origin:left;transition-duration:.28s}
+@media (hover:hover){.sheet a.big:hover{color:var(--choc)}.sheet a.big:hover::after{transform:scaleX(1);transform-origin:left}}
+.sheet__foot{color:var(--ink);justify-content:space-between}
+.sheet__ig{font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;padding:.5em 0 .15em;transition:color .3s var(--ease)}
+.sheet__ig:active{color:var(--choc)}
+
+@media (max-width:760px) and (orientation:portrait){
+  .sheet__top{height:calc(var(--bar-t) + var(--bar-h));padding:var(--bar-t) calc(15 * var(--u)) 0 calc(27 * var(--u))}
+  .sheet .mark__w{font-size:max(15px,calc(17 * var(--u)))}
+  .sheet .mark__s{font-size:max(6.2px,calc(7.1 * var(--u)));margin-top:calc(5 * var(--u));letter-spacing:.4em}
+  .sheet__close{width:calc(var(--bar-h) - 6 * var(--u));height:calc(var(--bar-h) - 6 * var(--u));min-height:0;padding:0;justify-content:center;background:none;color:var(--cream)}
+  .sheet__close span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .sheet__in{padding:calc(var(--hdr-h) + 62 * var(--u)) calc(27 * var(--u)) calc(var(--under) + 24 * var(--u))}
+  .sheet nav{margin:0}
+  .sheet a.big{font-size:calc(50 * var(--u));line-height:1.12}
+  .sheet__foot{margin-top:auto;flex-wrap:wrap}   /* under 360 wide Instagram goes under the button instead of off the screen */
+}
+/* a phone on its side: the page scrolls inside the sheet, and only there */
+@media (max-height:560px){
+  .sheet__in,.sheet__in *{touch-action:pan-y}
+  .sheet__in{overflow-y:auto;overscroll-behavior:contain;gap:1.2rem}
+}
+@media (max-height:560px) and (orientation:landscape){
+  .sheet a.big{font-size:clamp(1.8rem,11svh,3.4rem)}   /* the five names on one screen, or nearly */
+}
+@media (prefers-reduced-motion:reduce){.sheet__close,.sheet__close i::before,.sheet__close i::after,.sheet a.big,.sheet a.big::after{transition:none}}

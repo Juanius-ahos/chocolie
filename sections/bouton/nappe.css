@@ -1,0 +1,24 @@
+/* The Commander button, style B "le nappage". Ghady picked it on 2026-12-14: "B, it pours".
+   Gold with a chocolate glaze along the top. Under the mouse, the Tab key or a finger the glaze runs down over it and two
+   drops hang from the bottom; a press lets one fall (nappe.js). Without the script it is a plain gold link.
+   It is the order button everywhere: the menu and its phone sheet, the backs of the Noël cards, the shop.
+   Two heights, the ones he saw: 38 px, and 34 px with .cta--s. A place that needs another one sets --h after this file.
+   Two classes on purpose: it has to win over the old skin a button keeps from site.css (.fan__back .order). */
+.cta.nappe{--h:2.375rem;position:relative;display:inline-flex;align-items:center;justify-content:center;height:var(--h);padding:.12rem 1.3rem 0;border:0;border-radius:.62rem;
+  background:linear-gradient(176deg,#dcb35c,#c4933a 78%);box-shadow:inset 0 -1px 0 rgba(90,58,10,.35),0 6px 12px -8px rgba(60,34,10,.6);
+  color:var(--ink);text-align:center;text-decoration:none;white-space:nowrap;font:600 .9rem/1 var(--body);font-variation-settings:"FLAR" 45;letter-spacing:.005em;
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
+  transition:scale .35s cubic-bezier(.2,1.5,.4,1)}   /* scale, not transform: the shop's arrival moves the button with a transform */
+.cta.nappe.cta--s{--h:2.125rem;font-size:.84rem}
+/* The other flavour: milk chocolate under a white glaze. Gold is for ordering; this one is for finding your way (Découvrir les
+   créations, Voir la collection). Ghady, 2026-12-14, on the two outlined pills it replaces: "I dont like this button's design its
+   very big" */
+.cta.nappe.nappe--blanc{background:linear-gradient(176deg,#95481f,#6f2e10 84%);color:#fff3e2;box-shadow:inset 0 -1px 0 rgba(35,10,2,.45),0 6px 12px -8px rgba(60,24,10,.7)}
+.nappe--blanc .nappe__t2{color:var(--ink)}
+.cta.nappe.is-down{scale:.955;transition-duration:.08s}
+.cta.nappe::before{content:"";position:absolute;inset:-.45rem -.3rem;z-index:3}   /* the room for a finger */
+/* the ring is dark; a dark place sets --ring to cream */
+.cta.nappe:focus-visible{outline:2px solid var(--ring,var(--ink));outline-offset:4px}
+.nappe__v{position:absolute;left:0;top:0;width:100%;height:calc(100% + 26px);overflow:visible;pointer-events:none;z-index:1;max-width:none}
+.nappe__t2{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding-top:.12rem;color:#fff3e2;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.cta.nappe{transition:none}}

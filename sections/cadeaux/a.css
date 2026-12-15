@@ -1,0 +1,125 @@
+/* Lab, Votre logo, nos chocolats, version A: the shop.
+   Ghady, 2026-12-12: "set up a lab for this section with different styles you can make it like an ecom website section",
+   then "A, the shop". A shelf of Elie's real boxes in tiles of different shapes, the name on the empty part of each photo,
+   "Sur devis" where a shop puts its price (no prices were given).
+   2026-12-14, Ghady: "remove the magnifying effect ... and remove this bar attached in the ss, custom orders should be on
+   whatsapp". Every box opens WhatsApp with its name written, and the gold button opens it for a custom order. The
+   magnifier, the quantities and the order bar are kept in design/lab-archive/2026-12-14-avant-notes. */
+.shop{background:var(--paper);color:var(--ink);--fg:var(--ink);--sec-bg:var(--paper);display:block;padding-bottom:clamp(2rem,6vh,4rem)}
+.shop .label{color:color-mix(in srgb,var(--fg) 78%,transparent)}
+.shop h2{font-size:var(--fs-h2);line-height:1;margin:0 0 .34em}
+/* the word's own g hangs lower than the hero's "bonheur": the block reaches below it */
+.shop .hl::before{inset:.1em -.05em -.075em}
+.shop .hl{margin-right:.1em}   /* the block used to cover the left half of the comma */
+.shop__top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 3rem;margin-bottom:clamp(1.4rem,3.4vh,2.2rem)}
+.shop__top :is(.label,h2){grid-column:1/-1;justify-self:start}
+.shop__top .lede{max-width:58ch;margin:0}
+.shop__acts{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:1rem 1.8rem}
+
+.shelf{--gap:clamp(.7rem,1.1vw,1.1rem);--row:clamp(15rem,21.6vw,25rem);list-style:none;margin:0;padding:0;display:grid;gap:var(--gap);
+  grid-template-columns:5fr 3.2fr 4.4fr;grid-template-rows:var(--row) var(--row)}
+.tile{position:relative;overflow:hidden;border-radius:1.15rem;isolation:isolate;color:var(--ink)}
+.tile--prestige{grid-area:1/1/3/2}
+.tile--trio{grid-area:1/2/3/3}
+.tile--teddy{grid-area:1/3/2/4}
+.tile--tresors{grid-area:2/3/3/4}
+/* each photo's own backdrop colours, left to right along its top edge, carry on above it where the tile is taller */
+.tile--prestige{background:linear-gradient(90deg,#e8d8c9,#e2cfbf 50%,#d6c2b0)}
+.tile--trio{background:linear-gradient(90deg,#e9d7c9,#e2ccba 50%,#dbc5b1)}
+.tile--teddy,.tile--tresors{background:#ecdacb}   /* the cream of their own photos: no blue anywhere (Ghady, 2026-12-15) */
+.tile__ph{position:absolute;inset:0;z-index:-1}
+.tile__ph img{display:block;width:100%;height:100%;object-fit:cover}
+.tile--prestige .tile__ph img{object-position:50% 0}
+.tile--trio .tile__ph img{object-fit:contain;object-position:50% 100%}
+.tile--trio .tile__ph{-webkit-mask:linear-gradient(transparent 20%,#000 36%);mask:linear-gradient(transparent 20%,#000 36%)}
+.tile--teddy .tile__ph img{object-position:50% 70%}
+.tile--tresors .tile__ph img{object-position:50% 64%}
+@media (min-width:761px){.tile--teddy .tile__ph,.tile--tresors .tile__ph{left:36%;-webkit-mask:linear-gradient(90deg,transparent,#000 30%);mask:linear-gradient(90deg,transparent,#000 30%)}}
+
+.tile__txt{display:flex;flex-direction:column;align-items:flex-start;gap:.32rem;padding:clamp(1rem,1.5vw,1.5rem)}
+.tile h3{font:400 clamp(1.45rem,.9rem + 1.15vw,2.3rem)/1.02 var(--disp);margin:0;max-width:9em}
+.tile h3 a{color:inherit;text-decoration:none}
+@media (hover:hover){.tile h3 a:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.14em}}
+/* the big tile: its button faces the name, in the empty corner of the photo */
+.tile--prestige .tile__txt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.32rem 1rem}
+.tile--prestige :is(h3,.tile__line,.tile__price){grid-column:1;max-width:none}
+.tile--tresors h3{max-width:6.4em}
+.tile__line{font-size:.95rem;line-height:1.35;margin:0;max-width:26ch}
+.tile--tresors .tile__line{max-width:10.4em}
+.tile__price{font-size:.95rem;font-weight:600;margin:0}
+
+/* straight to WhatsApp, with the box's name in the message: here only its place, its look is bouton/nappe.css */
+.tile__go{margin-top:.55rem}
+.tile--prestige .tile__go{grid-area:1/2/span 2/3;margin:0}
+
+/* tablets: two rows of two, so every name keeps the empty part of its photo */
+@media (min-width:761px) and (max-width:1100px){
+  .shelf{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:56vw 31vw}
+  .tile--prestige{grid-area:1/1/2/8}
+  .tile--trio{grid-area:1/8/2/13}
+  .tile--teddy{grid-area:2/1/3/7}
+  .tile--tresors{grid-area:2/7/3/13}
+  .tile--trio .tile__line{display:none}
+}
+@media (min-width:761px) and (max-width:900px){
+  .shelf{grid-template-rows:64vw 31vw}   /* taller, so the TrioChic button stays off its box */
+  .tile--teddy .tile__line,.tile--tresors .tile__line{display:none}
+}
+/* three columns on a small laptop or a tablet held sideways: the two dark tiles are narrow, so their words stay clear of
+   the boxes */
+@media (min-width:1101px) and (max-width:1300px){
+  .tile--teddy .tile__line,.tile--tresors .tile__line{display:none}
+  /* on the frame, not the photo: the photo's own scale belongs to the arrival */
+  .tile--teddy .tile__ph{transform:scale(.91);transform-origin:100% 56%;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 20%),linear-gradient(transparent,#000 16%,#000 84%,transparent);
+    mask:linear-gradient(90deg,transparent,#000 20%),linear-gradient(transparent,#000 16%,#000 84%,transparent);
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+}
+@media (max-width:1000px){
+  .shop__top{grid-template-columns:minmax(0,1fr)}
+  .shop__acts{justify-content:flex-start;margin-top:1.2rem}
+}
+@media (max-width:760px){
+  .shop h2{line-height:1.2}
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+  .tile--prestige{grid-area:1/1/2/3;aspect-ratio:350/440}
+  .tile--trio{grid-area:2/1/3/2;aspect-ratio:169/334}
+  .tile--teddy{grid-area:2/2/3/3;aspect-ratio:169/334;background:linear-gradient(90deg,#e5cfc0,#e0cdba 50%,#d8c5b0);color:var(--ink);--ring:var(--ink)}
+  .tile--teddy .tile__ph img{object-fit:contain;object-position:50% 100%}
+  .tile--teddy .tile__ph{-webkit-mask:linear-gradient(transparent 20%,#000 36%);mask:linear-gradient(transparent 20%,#000 36%)}
+  .tile--tresors{grid-area:3/1/4/3;aspect-ratio:350/236}
+  .tile__txt{gap:.2rem;padding:1rem}
+  .tile__line{display:none}
+  .tile--prestige .tile__line{display:block}
+}
+/* the smallest phones: the names fit the two narrow cards */
+@media (max-width:359px){.tile h3{font-size:1.2rem}}
+
+
+/* ---------- PHONE (see accueil.css) ----------
+   One screen: the title, the four boxes as a swipe row (one large photo a swipe, the next showing at its side), then the
+   gold button. Gone: the small label, the paragraph, the link, each box's line and "Sur devis" (four times, when the
+   button says devis). */
+@media (max-width:760px) and (orientation:portrait){
+  .shop{display:flex;flex-direction:column;padding:var(--top) var(--gutter) calc(14 * var(--u))}
+  .shop__top{display:contents}
+  .shop .label,.shop .lede,.shop__acts .link,.shop .tile__line,.shop .tile__price{display:none}
+  .shop h2{font-size:min(var(--t-title),7.5vw);line-height:1.16;margin:0 0 calc(12 * var(--u))}
+  .shelf{flex:1 1 auto;min-height:calc(270 * var(--u));display:flex;gap:calc(12 * var(--u));margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);
+    overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+  .shelf::-webkit-scrollbar{display:none}
+  .shelf .tile{flex:0 0 88%;aspect-ratio:auto;scroll-snap-align:start;scroll-snap-stop:always;color:var(--ink);background:#e2cfbf;--ring:var(--ink)}
+  .shelf .tile .tile__ph{-webkit-mask:none;mask:none}
+  .shelf .tile .tile__ph img{object-fit:cover;object-position:50% 0}
+  .shelf .tile--trio .tile__ph img{object-position:50% 30%}
+  .shelf .tile--teddy .tile__ph img{object-position:50% 78%}
+  .shelf .tile--tresors .tile__ph img{object-position:50% 62%}
+  .shelf .tile__txt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:calc(10 * var(--u));padding:calc(13 * var(--u)) calc(13 * var(--u)) 0 calc(17 * var(--u))}
+  .shelf .tile h3{grid-column:auto;max-width:none;font-size:calc(23 * var(--u));line-height:1.04}
+  /* only the box in front carries its name and its button: the edge of the next one shows its photo, never half a word */
+  .js .shelf .tile__txt{transition:opacity .28s var(--ease)}
+  .js .shelf .tile:not(.is-front) .tile__txt{opacity:0}
+  .shelf .tile .tile__go{--h:max(38px,calc(38 * var(--u)));margin:0;padding-inline:calc(15 * var(--u));font-size:max(13px,calc(13.5 * var(--u)))}
+  .shop__acts{order:2;margin-top:calc(12 * var(--u))}
+  .shop .shop__acts .nappe{--h:max(44px,calc(46 * var(--u)));width:100%;font-size:max(14px,calc(15 * var(--u)))}
+}

@@ -1,0 +1,101 @@
+/* Lab, section 5: Fait main à Pointe-Noire. The section is one of Elie's boxes, seen from above. His real lid (straightened
+   from his own video) slides off, and the compartments hold his hands at work. Loaded after the shop's styles.
+   The lid, the frame: site/tools/export_coffret.py. The clips: site/tools/export_atelier.sh. */
+
+.coffret{--h:max(calc(100svh - var(--hdr-h) - clamp(1rem,2.8vh,2rem)),31rem);   /* the box's height: the screen under the bar */
+  --w:clamp(2.4rem,calc(var(--h) * .082),6.6rem);                                /* its frame, inner wall included */
+  --gap:clamp(.55rem,calc(var(--h) * .018),1.2rem);
+  display:block;min-height:0;padding:var(--hdr-h) var(--gutter) clamp(1rem,2.8vh,2rem);overflow-x:clip;
+  background:var(--paper);color:var(--ink);--fg:var(--ink);--sec-bg:var(--paper)}   /* the page stays one cream from Noël down (Ghady, 2026-12-14) */
+
+/* ---------- the box ---------- */
+.cof{position:relative;container:cof/size;height:var(--h);border:var(--w) solid transparent;border-image:url(/img/coffret/cadre.webp) 138 / var(--w) stretch;
+  box-shadow:0 1.6rem 2.6rem -1.2rem rgba(43,23,13,.62),0 .3rem .7rem rgba(43,23,13,.22)}
+/* the black tray: its walls catch the light on their upper edge */
+.cof__tray{height:100%;display:grid;gap:var(--gap);padding:var(--gap);
+  grid-template-columns:1.55fr 1.55fr 1fr 1.55fr;grid-template-rows:.96fr 1.04fr;
+  grid-template-areas:"card card coulage elie" "demoulage dorure boites elie";
+  background:linear-gradient(155deg,#454447,#2f2e30 46%,#252426);
+  box-shadow:0 0 0 .5rem #100d0d,inset 0 .9rem 1rem -.5rem rgba(0,0,0,.85),inset .7rem 0 .9rem -.5rem rgba(0,0,0,.6)}
+
+/* ---------- a compartment ---------- */
+.win{position:relative;overflow:hidden;min-width:0;min-height:0;border-radius:clamp(.5rem,1vw,1rem);background:#120f0f;container-type:inline-size;
+  box-shadow:0 0 0 1px rgba(255,255,255,.2),0 1px 0 1px rgba(255,255,255,.2)}
+.win::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 .8rem 1rem -.4rem rgba(0,0,0,.6),inset .5rem 0 .8rem -.5rem rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.4)}
+.win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.is-open .win video{transition:transform 1.1s var(--ease)}      /* only once open: before that the opening itself moves them */
+.win figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4em .8em .62em;font:400 min(clamp(.95rem,.2rem + 1.2vw,1.75rem),11cqw)/1.1 var(--disp);white-space:nowrap;
+  color:var(--cream);background:linear-gradient(to top,rgba(24,12,7,.78),rgba(24,12,7,.36) 48%,transparent)}
+.win--coulage{grid-area:coulage}.win--demoulage{grid-area:demoulage}.win--dorure{grid-area:dorure}.win--boites{grid-area:boites}.win--elie{grid-area:elie}
+.win--coulage video{object-position:50% 40%}
+.win--dorure video{object-position:50% 45%}
+.win--boites video{object-position:42% 50%}
+/* his clip is taller than it is wide. In a wide window some of its height is cut: never more than 5.5% off the top, so his face
+   stays whole, the rest off the marble below. --v is the clip's height as shown, --t what is cut off the top */
+.win--elie{container-type:size;--v:max(177.5cqw,100cqh);--t:min(9.8cqw,max(0px,177.5cqw - 100cqh))}
+.win--elie video{object-position:42% calc(-1 * var(--t))}
+/* what the paper wrote about him, on the black of his apron: placed by the clip, not by the window */
+.win--elie figcaption{left:6cqw;right:32cqw;bottom:max(6cqw,100cqh - .78 * var(--v) + var(--t));padding:0;background:none;white-space:normal;font-size:6.2cqw;line-height:1.14}
+.win--elie q{quotes:"\00AB\00A0" "\00A0\00BB";display:block;text-wrap:balance}
+.win--elie small{display:block;margin-top:.6em;font:500 max(11px,3.5cqw)/1.35 var(--body);color:var(--cream-2)}
+@media (hover:hover){.win:hover video{transform:scale(1.07)}}
+
+/* ---------- the card he slips into a box ---------- */
+.cof__card{grid-area:card;min-width:0;min-height:0;container-type:size;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(.9rem,calc(var(--h) * .03),2.2rem) clamp(1.1rem,calc(var(--h) * .042),3rem);border-radius:.35rem;color:var(--ink);
+  background:linear-gradient(160deg,#fbf6ee,#f3eadd);box-shadow:0 .5rem .9rem -.2rem rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.3)}
+.cof__card h2{font-size:min(var(--fs-h2),14.6cqw,36cqh);line-height:1.04;margin:0;white-space:nowrap}
+.cof__card .hl{margin-right:.05em}                   /* the full stop clears the blue */
+.cof__foot{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem 1.4rem;font-size:clamp(.95rem,.7rem + .42vw,1.3rem)}
+.cof__foot p{margin:0}
+.cof__foot .link{flex:none}
+
+/* ---------- the lid, and the shadow it throws once it is lifted ----------
+   --u is the lid's short side. Only a plain band of the picture stretches, so the logo and the bow keep their shape in any
+   window; his printed names are laid on that band at their true size, as many as fit (maison.js adds them). */
+.cof__lid,.cof__ombre{display:none}
+.js .cof__lid,.js .cof__ombre{display:block;position:absolute;z-index:2;inset:calc(var(--w) * -1 - .3rem)}
+.js .cof__lid{--u:calc(var(--h) + .6rem);
+  border-style:solid;border-width:0 calc(var(--u) * .61) 0 calc(var(--u) * .39);border-color:transparent;
+  border-image:url(/img/coffret/couvercle.webp) 0 976 0 624 fill / 0 calc(var(--u) * .61) 0 calc(var(--u) * .39) stretch;
+  box-shadow:0 .5rem 0 #0d5f75,0 1.5rem 2.4rem -.6rem rgba(24,12,7,.6)}
+.cof__lid::before{content:"";position:absolute;inset:0;background:url(/img/coffret/bande.webp) 0 0/100% 100%}      /* the same band without loss: stretched, the picture's own shows faint lines */
+.cof__noms{position:absolute;left:0;right:0;top:calc(var(--u) * .245);height:calc(var(--u) * .05);
+  display:flex;flex-wrap:wrap;align-content:flex-start;overflow:hidden}                          /* the names that don't fit wrap out of sight */
+.cof__noms::before{content:"";width:0;height:100%}                                               /* so the row can also hold none */
+.cof__noms i{flex:1 1 calc(var(--u) * .19);height:100%;background:url(/img/coffret/nom.webp) center/auto 100% no-repeat}
+@container cof (max-aspect-ratio:1/1){                                                           /* a box taller than wide: the band runs the other way */
+  .js .cof__lid{--u:calc(100cqw + 2 * var(--w) + .6rem);border-width:calc(var(--u) * .7127) 0 calc(var(--u) * .2873);
+    border-image:url(/img/coffret/couvercle-m.webp) 784 0 316 fill / calc(var(--u) * .7127) 0 calc(var(--u) * .2873) stretch}
+  .cof__lid::before{background-image:url(/img/coffret/bande-m.webp)}
+  .cof__noms{flex-direction:column;top:calc(var(--u) * .05);bottom:calc(var(--u) * -.085);left:calc(var(--u) * .6906);right:auto;width:calc(var(--u) * .05);height:auto}
+  .cof__noms::before{width:100%;height:0}
+  .cof__noms i{width:100%;height:auto;background:url(/img/coffret/nom-m.webp) center/100% auto no-repeat}
+}
+.js .cof__ombre{opacity:0;inset:calc(var(--w) * -1 + 2rem);background:rgba(16,8,4,.5);box-shadow:0 0 3.4rem 3rem rgba(16,8,4,.5)}
+.js .coffret.is-open .cof__lid,.js .coffret.is-open .cof__ombre{display:none}
+
+/* ---------- a tablet held upright ---------- */
+@media (max-width:1100px) and (orientation:portrait){
+  .cof__tray{grid-template-columns:1fr 1fr 1.2fr;grid-template-rows:auto 1fr 1fr;
+    grid-template-areas:"card card card" "coulage demoulage elie" "dorure boites elie"}
+  .cof__card{container-type:inline-size}
+  .cof__card h2{font-size:min(calc(var(--fs-h2) * 1.25),12.4cqw);margin-bottom:.26em}
+  .win--elie figcaption{left:0;right:0;bottom:0;padding:3.4em 7cqw .8em;font-size:7.6cqw;background:linear-gradient(to top,rgba(24,12,7,.88),rgba(24,12,7,.66) 58%,transparent)}
+}
+
+/* ---------- a phone: the same box, held upright ---------- */
+@media (max-width:760px) and (orientation:portrait){
+  .coffret{--h:calc(100svh - var(--top) - 14 * var(--u));--w:calc(30 * var(--u));--gap:calc(8 * var(--u));
+    padding:var(--top) calc(var(--gutter) * .6) calc(14 * var(--u))}
+  .cof__tray{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;grid-template-areas:"card card" "coulage dorure" "boites elie"}
+  .win--demoulage,.cof__foot p{display:none}
+  .win figcaption{font-size:calc(15.5 * var(--u))}
+  .win--elie figcaption{display:none}
+  .win--elie video{object-position:42% 0}
+  .cof__card{container-type:inline-size;padding:calc(12 * var(--u)) calc(16 * var(--u)) calc(14 * var(--u))}
+  .cof__card h2{font-size:14.6cqw;margin-bottom:calc(10 * var(--u))}
+  .cof__foot{font-size:max(14px,calc(14.5 * var(--u)))}
+}
+@media (prefers-reduced-motion:reduce){.js .cof__lid,.js .cof__ombre{display:none}}

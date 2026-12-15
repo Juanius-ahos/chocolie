@@ -1,0 +1,49 @@
+/* Lab, the end of the page: Elie's box, then one line of footer.
+   Ghady, 2026-12-14: "the Commander, c'est un message. section is all text and no one will read it, maybe we can delete it",
+   then on the FAQ that had taken its place: "The FAQ is very bad", "Yes, remove it". Both are gone; the FAQ is kept in
+   design/lab-archive/2026-12-14-faq. */
+
+.pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2.4rem;padding:1.25rem var(--gutter) calc(1.25rem + env(safe-area-inset-bottom));
+  border-top:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font-size:.95rem}
+.pied p{margin:0}
+.pied a{color:inherit;text-decoration:none}
+.pied__nav,.pied__liens{display:flex;flex-wrap:wrap;gap:0 clamp(1.1rem,1.7vw,2.1rem)}
+.pied__nav a{font-weight:600}
+.pied__nav a,.pied__liens a{display:inline-flex;align-items:center;min-height:2.6rem;text-underline-offset:.3em;text-decoration-thickness:1.5px}
+@media (hover:hover){.pied__nav a:hover,.pied__liens a:hover{text-decoration-line:underline}}
+.pied__e{display:none}
+
+/* ---------- alive (fin.js): the line is a thread of chocolate, the underline the drop it lets fall ---------- */
+.pied{position:relative}
+.pied>:not(svg){position:relative;z-index:1}
+.pied__choc{position:absolute;inset:0;z-index:0;width:100%;height:100%;max-width:none;overflow:visible;pointer-events:none;fill:var(--choc)}
+.pied__choc .l{fill:none;stroke:#ffd9b8;stroke-opacity:.62;stroke-width:1.3;stroke-linecap:round}
+.pied.pied--vif{border-top:0}
+.pied--vif{padding-top:calc(1.25rem + 1.5px);overflow:hidden;overflow:clip}
+.pied--vif a{text-decoration:none!important;transition:color .3s .2s}
+.pied--vif a.is-on{color:#7a3313}
+.pied .mark:focus-visible{outline-offset:11px}
+.pied .mark__w i{display:inline-block;font-style:normal;transform-origin:50% .17em;color:color-mix(in srgb,var(--choc) calc(var(--k,0) * 100%),currentColor)}
+/* the address, copied */
+.pied__liens a{position:relative;overflow:hidden;overflow:clip}
+.pied__m,.pied__ok{transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .25s}
+.pied__ok{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;transform:translateY(60%);opacity:0;pointer-events:none}
+.is-copied .pied__m{transform:translateY(-60%);opacity:0}
+.is-copied .pied__ok{transform:none;opacity:1}
+.pied .pied__dit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pied__c{font-size:.85rem;color:color-mix(in srgb,var(--ink) 72%,transparent)}
+
+@media (min-width:761px) and (max-width:1000px){
+  .pied{justify-content:flex-start}
+}
+
+/* ---------- PHONE (see accueil.css): two lines of links ---------- */
+@media (max-width:760px) and (orientation:portrait){
+  .pied{justify-content:center;gap:0;padding:calc(6 * var(--u)) var(--gutter) calc(10 * var(--u) + env(safe-area-inset-bottom));border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent);font-size:max(13px,calc(13.5 * var(--u)))}
+  .pied .mark,.pied__m{display:none}
+  .pied__e{display:inline}
+  .pied__nav,.pied__liens{width:100%;justify-content:space-between;gap:0 calc(10 * var(--u))}
+  .pied__nav a,.pied__liens a{min-height:calc(38 * var(--u))}
+  .pied__c{font-size:max(12px,calc(12 * var(--u)))}
+}
+@media (prefers-reduced-motion:reduce){.pied__m,.pied__ok{transition:none}}

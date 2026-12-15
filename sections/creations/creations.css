@@ -1,0 +1,57 @@
+/* Lab, Nos créations: one version, from Ghady's notes on this section. Kept as it was: the wave, the heading, the
+   arrows, the drag, the progress line, the captions and the link.
+   "it should start from the beginning not the middle": the row starts at the left, under the heading.
+   "the arcades design doesnt really fit": the photos are plain rectangles with the site's own corner, like the season
+   cards, the reels and the catalogue.
+   "I like how each chocolate's name shows on the screen ... design isnt here yet": the name of the chocolate in front
+   reads in full on its own line, in gold under the cream heading, and rolls to the next as the row moves. */
+/* the link ends where the arrows end: the old site kept room there for the round WhatsApp button */
+.cre2 .cre__foot{padding-right:var(--gutter)}
+.cre2{--name-fs:min(clamp(2.5rem,1rem + 3.5vw,5.6rem),9svh)}
+/* .16em of room under the name for its g and y, taken back by the margin */
+.cre2__name{margin:clamp(.1rem,.8vh,.6rem) 0 calc(clamp(.9rem,2.6vh,2rem) - .16em);padding:0 var(--gutter) .16em;
+  font-family:var(--disp);font-weight:400;font-size:var(--name-fs);line-height:.92;color:var(--gold);white-space:nowrap;overflow:hidden}
+.cre2__name span{display:inline-block}
+/* the photo takes what height the screen has left once the heading, the name, the captions and the foot are in,
+   never smaller than the old row's cards (on a short laptop the foot then sits just below the fold) */
+.row2{--card-w:clamp(13rem,min(21vw,(100svh - 20.5rem - var(--fs-h2) - .92 * var(--name-fs)) / 1.5),22rem);
+  display:flex;gap:clamp(1rem,2.2vw,2.4rem);margin:0;padding:0 var(--gutter) 1.2rem;list-style:none;
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-inline:var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.row2::-webkit-scrollbar{display:none}
+.row2>li{position:relative;flex:0 0 var(--card-w);min-width:0}
+.row2.is-grab{cursor:grab}
+.row2.is-grab:active{cursor:grabbing}
+.cre2 .card__name{display:none}
+.cre2 .card__ph{border-radius:var(--radius);isolation:isolate}
+.cre2 .card__ph img{will-change:transform}
+.cre2 .card__cap{flex-wrap:wrap;row-gap:.35rem;opacity:.6;transition:opacity .45s var(--ease)}
+.cre2 .is-front .card__cap{opacity:1}
+html:not(.js) .row2{scrollbar-width:thin}
+@media (max-width:760px){
+  .row2{--card-w:clamp(11rem,min(70vw,(100svh - 26rem) / 1.5),70vw);scroll-snap-type:x mandatory}   /* a floor: on a phone on its side the height alone left no card */
+  .row2>li{scroll-snap-align:start}
+}
+
+/* ---------- PHONE (see accueil.css) ----------
+   Ghady, 2026-12-14, on his iPhone: "can we show 2 cards on the nos creations in the mobile overview". Two photos side by side,
+   each with its own gold name under it (one name under the title could not say which of the two it meant), the edge of a third
+   as the invitation to swipe, the progress line and the link. A swipe brings the next pair. The photos are 1 by 1.68: narrower
+   than that and the boxes lose their corners. Gone: the small label, "Glissez pour voir" and the captions, which repeated the
+   gold names; they stay for screen readers, as the links' names. */
+@media (max-width:760px) and (orientation:portrait){
+  .cre2{--gap:calc(10 * var(--u));display:flex;flex-direction:column;min-height:0;padding:var(--top) 0 calc(30 * var(--u))}
+  .cre2 .label,.cre2 .cre__tools,.cre2 .cre2__name{display:none}
+  .cre2 .cre__head{margin:0 0 calc(16 * var(--u))}
+  .cre2 .cre__head h2{font-size:var(--t-title)}
+  .row2{--card-w:calc((100vw - var(--gutter) - 2 * var(--gap) - 15 * var(--u)) / 2);gap:var(--gap);padding-bottom:0}
+  .row2>li{scroll-snap-align:none}
+  .row2>li:nth-child(odd){scroll-snap-align:start;scroll-snap-stop:always}
+  .cre2 .card{position:relative;display:flex;flex-direction:column}
+  .cre2 .card__ph{aspect-ratio:1/1.68}
+  .cre2 .card__ph img{will-change:auto}
+  .cre2 .card__name{position:static;order:1;display:block;height:1.2em;margin:calc(9 * var(--u)) 0 0;font:400 calc(25 * var(--u))/1.2 var(--disp);letter-spacing:-.012em;color:var(--gold);white-space:nowrap;opacity:1}
+  .cre2 .card__name span{display:inline-block}
+  .cre2 .card__cap{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+  .cre2 .cre__foot{flex-wrap:nowrap;padding:calc(18 * var(--u)) var(--gutter) 0;gap:calc(20 * var(--u))}
+  .cre2 .cre__foot .link{font-size:max(14px,calc(14.5 * var(--u)))}
+}

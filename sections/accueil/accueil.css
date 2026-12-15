@@ -1,0 +1,163 @@
+/* Lab, accueil: the menu bar and the melt hero. Loaded after site.css on the two lab versions only.
+   When Ghady picks one, these rules move into site.css and the old header and hero rules go. */
+
+/* ---------- titles: one scale for the sections, well under the old one (Ghady, 2026-12-14: "the title texts are way too
+   big someplaces": up to 118 px at 1903x937, now 75). Upright phones have their own sizes, at the end ---------- */
+:root{--fs-h2:clamp(2.2rem,1rem + 3.1vw,5rem)}
+
+/* ---------- the bar. Only the four page names sit in cream, so they read as a menu on every
+   section (Ghady, 2026-12-11: "make the white around the words"). The name and Commander sit on the page itself;
+   the name takes the colour of the section under it (accueil.js). ---------- */
+:root{--hdr-h:5.6rem}
+.bar{position:fixed;z-index:60;top:calc(env(safe-area-inset-top) + .8rem);left:var(--gutter);right:var(--gutter);height:4.2rem;
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1.5rem;
+  color:var(--ink);pointer-events:none;transition:color .45s var(--ease),transform .55s var(--ease)}
+.bar[data-theme="dark"]{color:var(--cream)}
+/* Ghady, 2026-12-14: "when scrolling down let the nav bar and logo name and the whatsapp button to disappear". They slide
+   up together and come back on the way up, at the top of the page and on keyboard focus (accueil.js) */
+.bar-away .bar{transform:translateY(calc(-100% - 6rem - env(safe-area-inset-top)))}   /* far enough for the pill's shadow to leave too */
+.bar a,.bar button{pointer-events:auto}
+.bar .mark{justify-self:start}
+.bar__nav{display:flex;align-items:center;gap:clamp(1.3rem,2.5vw,2.8rem);height:3.3rem;padding:0 clamp(1.5rem,2.2vw,2.2rem);
+  border-radius:999px;background:var(--cream);color:var(--ink);
+  box-shadow:0 0 0 1px rgba(35,21,14,.12),0 16px 36px -20px rgba(35,21,14,.55)}
+.bar__nav a{position:relative;font-size:.97rem;font-weight:600;text-decoration:none;padding:.75rem 0}
+/* the line under a link draws in from the left on hover and stays under the page you are on */
+.bar__nav a::after{content:"";position:absolute;left:0;right:0;bottom:.4rem;height:2px;border-radius:2px;background:var(--choc);
+  transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+@media (hover:hover){.bar__nav a:hover::after{transform:scaleX(1);transform-origin:left}}
+.bar__nav a[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.bar__cta{justify-self:end}   /* its look is bouton/nappe.css */
+.bar[data-theme="dark"]{--ring:var(--cream)}
+.bar .menu-btn{display:none}
+.bar :focus-visible{outline-color:var(--ink)}
+.bar[data-theme="dark"] .mark:focus-visible{outline-color:var(--cream)}
+/* the bar carries the WhatsApp button at every size, so the round floating one would say it twice. On an upright tablet
+   it also sat on the last bonbon and on the Noël hint */
+.wa-float{display:none}
+
+@media (max-width:900px){
+  :root{--hdr-h:4.9rem}
+  .bar{top:calc(env(safe-area-inset-top) + .6rem);height:3.7rem;grid-template-columns:minmax(0,1fr) auto auto;gap:.6rem}
+  .bar__nav{display:none}
+  .bar .menu-btn{display:inline-flex;justify-self:end;min-height:2.8rem;padding:0 1.15rem;border-radius:999px;background:var(--ink);color:var(--cream)}
+  .bar .menu-btn:focus-visible{outline-color:var(--ink)}
+}
+
+/* ---------- the melt hero: it plays once on arrival and holds its last frame; Nos créations still rises over it ---------- */
+.hero2{position:relative;height:calc(100svh + var(--under));background:var(--hbg);color:var(--ink);--fg:var(--ink);--sec-bg:var(--hbg)}
+/* pinned only while the chocolate wave of Nos créations rises: one screen, plus the wave's own height so it starts
+   just below the first screen instead of peeking into it */
+.js .hero2{height:calc(200svh + clamp(70px,11vw,170px) + 2 * var(--under))}
+.hero2--vitrine{--hbg:var(--ivory)}
+.hero2--fondu{--hbg:#e6bc9b;--mw:min(42vw,100svh - var(--hdr-h) - 7.5rem)}   /* the page colour, baked into the melt's own backdrop */
+.hero2__stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  column-gap:clamp(2rem,4.5vw,5.5rem);padding:calc(var(--hdr-h) + .6rem) var(--gutter) clamp(2.5rem,7vh,4.5rem)}
+.hero2__copy{min-width:0}
+.hero2 h1{font-size:min(clamp(2.6rem,1rem + 4vw,5.9rem),11svh);margin:.12em 0 .5em}
+.hero2 h1 em{font-style:normal;color:var(--choc)}
+.hero2 .btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero2 .label{text-wrap:balance}
+.melt{position:relative;margin:0;width:min(42vw,100svh - var(--hdr-h) - 7.5rem);aspect-ratio:1}
+.melt__v{width:100%;height:100%;object-fit:cover}
+/* A gives the room the smaller video frees to the words: the headline grows, the window is a third of the screen */
+.hero2--vitrine h1{font-size:min(clamp(2.6rem,.6rem + 6.6vw,8.4rem),11.6svh)} /* capped by height too, so four lines still fit a short laptop screen */
+.hero2--vitrine .melt{width:min(34vw,100svh - var(--hdr-h) - 9rem);border-radius:1.6rem;overflow:hidden;background:var(--beige);box-shadow:0 44px 80px -44px rgba(35,21,14,.6)}
+
+/* B, le fondu: no frame and nothing around it. The melt's own backdrop is baked to the page colour (tools/melt_flat.py),
+   so video and page are one plane. It runs the full height of the screen, the pour coming down from the top and the
+   pool running off the right and the bottom; the figure keeps its place in the grid and the chocolate is centred on it */
+.hero2--fondu .hero2__copy{position:relative;z-index:1}
+.hero2--fondu .melt{width:var(--mw);position:static}
+.hero2--fondu .melt__v{position:absolute;top:0;right:calc(var(--gutter) + var(--mw) / 2 - 56svh);height:100%;width:auto;max-width:none;
+  aspect-ratio:7/5;object-fit:fill}
+
+/* B on a phone or an upright screen: the words first, the melt under them, anchored to the bottom of the screen with
+   the chocolate centred (on a wide, short screen it slides right instead, so the pool still runs off the edge). The pour
+   comes in from above the picture, so only its top edge eases in */
+@media (max-aspect-ratio:7/5),(max-width:760px){
+  .hero2--fondu .hero2__stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;row-gap:1.1rem;
+    padding:calc(var(--hdr-h) + .5rem) var(--gutter) max(1.2rem,env(safe-area-inset-bottom))}
+  .hero2--fondu h1{font-size:clamp(2.2rem,min(10.4vw,9svh),4.4rem);margin:.1em 0 .45em}
+  .hero2--fondu .melt{width:auto}
+  .hero2--fondu .melt__v{--h:min(170vw / 1.4,52svh);top:auto;bottom:0;right:auto;left:max(50% - var(--h) * .84,100% - var(--h) * 1.4);height:var(--h);
+    -webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
+}
+
+/* phone, tablet upright: the words first, the melt under them */
+@media (max-aspect-ratio:1/1),(max-width:760px){
+  .hero2__stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;row-gap:1.1rem;
+    padding:calc(var(--hdr-h) + .5rem) var(--gutter) max(1.2rem,env(safe-area-inset-bottom))}
+  .hero2:not(.hero2--fondu) h1,.hero2--vitrine h1{font-size:clamp(2.2rem,10.4vw,4.4rem);margin:.1em 0 .45em}   /* the melt keeps its own size, which minds the height (a small phone on its side) */
+  .melt,.hero2--vitrine .melt{width:min(100%,36rem);max-height:100%;justify-self:center;align-self:center}
+  .hero2--vitrine .melt{border-radius:1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .hero2{height:calc(100svh + var(--under))}
+  .bar{transition:none}
+}
+
+
+/* ---------- PHONE ----------
+   Ghady, 2026-12-14: "check how we did with explore alhamra website and the interpreter websites, for phone optimization,
+   it doesnt look really good on phone yet", then "also remove all unecessary text, when I tested it on phone it had a lot
+   of texts". The recipe those two sites ended on: each section is one visible Safari screen, the photo takes whatever
+   height is left, titles stay small, the text that can go is gone, nothing crosses the logo.
+   Upright phones only: computers and tablets keep their layout and every word. Each section's own css ends with its phone
+   block; the scripts ask CHOC.phone() (site.js). When the picks move into the site, these blocks move with them. */
+/* Safari's bar floats over the page since iOS 26: about 98 px of page show under and around it on Ghady's iPhone, and no CSS
+   length measures them (100lvh stops 58 px short). --under is how far the landing and the menu run on below the window,
+   more than any bar needs; --sol, how far above the window's bottom the bonbon stands. Elsewhere the window's bottom is the
+   bottom. anchor-name is only there to recognise Safari 26 and later */
+:root{--under:0px}
+@media (max-width:760px) and (orientation:portrait){
+  .hero2--fondu{--sol:calc(64 * var(--u))}
+  @supports (-webkit-touch-callout:none) and (anchor-name:--a){
+    :root{--under:136px}
+    .hero2--fondu{--sol:calc(22 * var(--u))}
+  }
+}
+@media (max-width:760px) and (orientation:portrait){
+  :root{
+    /* the design pixel. 390 x 720 of them are a screen: it follows the width, and shrinks with the height Safari really
+       shows with its bars up (about 664 on a 390 wide iPhone, 775 on a 430), so what is drawn for one screen fits one */
+    --u:min(clamp(.82px,100vw / 390,1.5px),100svh / 720);
+    /* the phone's type, the one place to turn it up or down */
+    --t-title:calc(30 * var(--u));--t-body:max(13px,calc(13.5 * var(--u)));--t-small:max(11px,calc(11.5 * var(--u)));
+    --gutter:calc(20 * var(--u));
+    --bar-t:calc(env(safe-area-inset-top) + 8 * var(--u));--bar-h:max(46px,calc(50 * var(--u)));
+    --top:calc(var(--bar-t) + var(--bar-h) + 16 * var(--u));   /* a section's first line, clear of the bar */
+    --hdr-h:calc(var(--bar-t) + var(--bar-h));
+  }
+  /* the bar: one solid cream pill. Text and photos used to slide under the bare logo; Commander replaces the round
+     WhatsApp button, which sat on the captions, the photos and the links */
+  .bar{top:var(--bar-t);left:calc(10 * var(--u));right:calc(10 * var(--u));height:var(--bar-h);grid-template-columns:minmax(0,1fr) auto auto;
+    gap:calc(2 * var(--u));padding:0 calc(5 * var(--u)) 0 calc(17 * var(--u));border-radius:999px;background:var(--cream);pointer-events:auto;
+    box-shadow:0 0 0 1px rgba(35,21,14,.1),0 14px 30px -18px rgba(35,21,14,.6)}
+  .bar,.bar[data-theme="dark"]{color:var(--ink)}
+  .bar[data-theme="dark"] .mark:focus-visible{outline-color:var(--ink)}
+  .bar .mark__w{font-size:max(15px,calc(17 * var(--u)))}
+  .bar .mark__s{font-size:max(6.2px,calc(7.1 * var(--u)));margin-top:calc(5 * var(--u));letter-spacing:.4em}
+  .bar .bar__cta{--h:calc(var(--bar-h) - 14 * var(--u));--ring:var(--ink);padding-inline:calc(15 * var(--u));font-size:max(13px,calc(13.5 * var(--u)))}
+  .bar .menu-btn{width:calc(var(--bar-h) - 6 * var(--u));height:calc(var(--bar-h) - 6 * var(--u));min-height:0;padding:0;justify-content:center;background:none;color:var(--ink)}
+  .bar .menu-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+  /* the landing: the headline on two lines, the button, then the melt on two thirds of the screen */
+  .hero2 .label{display:none}
+  /* the landing runs on under Safari's floating bar (accueil.css, --under): the stage is that much taller than the window,
+     and the wave of Nos créations waits below it */
+  .hero2--fondu .hero2__stage{height:calc(100svh + var(--under));padding:calc(var(--top) + 6 * var(--u)) var(--gutter) 0;row-gap:0}
+  @media (prefers-reduced-motion:no-preference){.js .cre2{margin-top:calc(-100svh - var(--under))}}
+  .hero2--fondu{--h1:min(7.7vw,calc(34 * var(--u)));--btn:2.125rem}
+  .hero2--fondu h1{font-size:var(--h1);line-height:1.04;margin:0 0 calc(16 * var(--u))}
+  .hero2 .btns{flex-wrap:nowrap;align-items:center;gap:calc(8 * var(--u))}
+  /* the phone's own cut of the film, 920 by 1140 (tools/melt_phone.py): --h is a thousand of its rows. The two pieces stand
+     on row 835, which sits on --sol, a little above the window's bottom; the pool runs on from there. As large as the
+     width allows, or as the room under the button does; never narrower than the screen. The pour fades in below the button */
+  .hero2--fondu .melt__v{--sous:calc(var(--top) + 22 * var(--u) + 2.08 * var(--h1) + var(--btn));
+    --h:max(109vw,min(142vw,(100svh - var(--sol) - var(--sous) - 24 * var(--u)) / .705));--haut:calc(100svh - var(--sol) - .835 * var(--h));
+    top:var(--haut);bottom:auto;left:calc(50% - .46 * var(--h));width:calc(.92 * var(--h));height:calc(1.14 * var(--h));aspect-ratio:auto;
+    --m0:max(0px,var(--sous) - var(--haut));--m1:max(.16 * var(--h),60 * var(--u));   /* where the pour starts to show, and over how much */
+    --mask:linear-gradient(transparent var(--m0),rgb(0 0 0/.07) calc(var(--m0) + .25 * var(--m1)),rgb(0 0 0/.3) calc(var(--m0) + .5 * var(--m1)),rgb(0 0 0/.7) calc(var(--m0) + .75 * var(--m1)),#000 calc(var(--m0) + var(--m1)));
+    -webkit-mask:var(--mask);mask:var(--mask)}
+}
