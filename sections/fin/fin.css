@@ -32,6 +32,8 @@
 .is-copied .pied__ok{transform:none;opacity:1}
 .pied .pied__dit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .pied__c{font-size:.85rem;color:color-mix(in srgb,var(--ink) 72%,transparent)}
+/* who built the site: always underlined, as the thread of chocolate does not draw under it */
+.pied .pied__par{display:inline-block;padding:.5em 0;text-decoration:underline!important;text-underline-offset:.25em}
 
 @media (min-width:761px) and (max-width:1000px){
   .pied{justify-content:flex-start}
