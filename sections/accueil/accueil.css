@@ -44,11 +44,10 @@
   .bar .menu-btn:focus-visible{outline-color:var(--ink)}
 }
 
-/* ---------- the melt hero: it plays once on arrival and holds its last frame; Nos créations still rises over it ---------- */
+/* ---------- the melt hero: it plays once on arrival and holds its last frame. One screen, then Nos créations under it with
+   a straight edge: Elie, 2026-12-17 (through Ghady), did not like the chocolate wave rising over it ("more classic"); the
+   pinned version is in design/lab-archive/2026-12-17-classique ---------- */
 .hero2{position:relative;height:calc(100svh + var(--under));background:var(--hbg);color:var(--ink);--fg:var(--ink);--sec-bg:var(--hbg)}
-/* pinned only while the chocolate wave of Nos créations rises: one screen, plus the wave's own height so it starts
-   just below the first screen instead of peeking into it */
-.js .hero2{height:calc(200svh + clamp(70px,11vw,170px) + 2 * var(--under))}
 .hero2--vitrine{--hbg:var(--ivory)}
 .hero2--fondu{--hbg:#e6bc9b;--mw:min(42vw,100svh - var(--hdr-h) - 7.5rem)}   /* the page colour, baked into the melt's own backdrop */
 .hero2__stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
@@ -93,7 +92,6 @@
   .hero2--vitrine .melt{border-radius:1.2rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .js .hero2{height:calc(100svh + var(--under))}
   .bar{transition:none}
 }
 
@@ -138,16 +136,14 @@
   .bar[data-theme="dark"] .mark:focus-visible{outline-color:var(--ink)}
   .bar .mark__w{font-size:max(15px,calc(17 * var(--u)))}
   .bar .mark__s{font-size:max(6.2px,calc(7.1 * var(--u)));margin-top:calc(5 * var(--u));letter-spacing:.4em}
-  .bar .bar__cta{--h:calc(var(--bar-h) - 14 * var(--u));--ring:var(--ink);padding-inline:calc(15 * var(--u));font-size:max(13px,calc(13.5 * var(--u)))}
+  .bar .bar__cta{--h:calc(var(--bar-h) - 14 * var(--u));--ring:var(--ink);padding-inline:calc(15 * var(--u));font-size:max(10.5px,calc(11 * var(--u)))}
   .bar .menu-btn{width:calc(var(--bar-h) - 6 * var(--u));height:calc(var(--bar-h) - 6 * var(--u));min-height:0;padding:0;justify-content:center;background:none;color:var(--ink)}
   .bar .menu-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
   /* the landing: the headline on two lines, the button, then the melt on two thirds of the screen */
   .hero2 .label{display:none}
-  /* the landing runs on under Safari's floating bar (accueil.css, --under): the stage is that much taller than the window,
-     and the wave of Nos créations waits below it */
+  /* the landing runs on under Safari's floating bar (accueil.css, --under): the stage is that much taller than the window */
   .hero2--fondu .hero2__stage{height:calc(100svh + var(--under));padding:calc(var(--top) + 6 * var(--u)) var(--gutter) 0;row-gap:0}
-  @media (prefers-reduced-motion:no-preference){.js .cre2{margin-top:calc(-100svh - var(--under))}}
   .hero2--fondu{--h1:min(7.7vw,calc(34 * var(--u)));--btn:2.125rem}
   .hero2--fondu h1{font-size:var(--h1);line-height:1.04;margin:0 0 calc(16 * var(--u))}
   .hero2 .btns{flex-wrap:nowrap;align-items:center;gap:calc(8 * var(--u))}

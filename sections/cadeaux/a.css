@@ -119,7 +119,7 @@
   /* only the box in front carries its name and its button: the edge of the next one shows its photo, never half a word */
   .js .shelf .tile__txt{transition:opacity .28s var(--ease)}
   .js .shelf .tile:not(.is-front) .tile__txt{opacity:0}
-  .shelf .tile .tile__go{--h:max(38px,calc(38 * var(--u)));margin:0;padding-inline:calc(15 * var(--u));font-size:max(13px,calc(13.5 * var(--u)))}
+  .shelf .tile .tile__go{--h:max(38px,calc(38 * var(--u)));margin:0;padding-inline:calc(15 * var(--u));font-size:max(10.5px,calc(11 * var(--u)))}
   .shop__acts{order:2;margin-top:calc(12 * var(--u))}
-  .shop .shop__acts .nappe{--h:max(44px,calc(46 * var(--u)));width:100%;font-size:max(14px,calc(15 * var(--u)))}
+  .shop .shop__acts .nappe{--h:max(44px,calc(46 * var(--u)));width:100%;font-size:max(11.5px,calc(12 * var(--u)))}
 }

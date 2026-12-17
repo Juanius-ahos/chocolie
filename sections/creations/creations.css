@@ -5,6 +5,9 @@
    cards, the reels and the catalogue.
    "I like how each chocolate's name shows on the screen ... design isnt here yet": the name of the chocolate in front
    reads in full on its own line, in gold under the cream heading, and rolls to the next as the row moves. */
+/* it follows the landing, straight edge, no climb back over it (site.css pulls the old row up a screen for the wave; Elie,
+   2026-12-17: the wave is gone) */
+.js .cre2{margin-top:0}
 /* the link ends where the arrows end: the old site kept room there for the round WhatsApp button */
 .cre2 .cre__foot{padding-right:var(--gutter)}
 .cre2{--name-fs:min(clamp(2.5rem,1rem + 3.5vw,5.6rem),9svh)}

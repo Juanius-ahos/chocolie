@@ -1,9 +1,8 @@
 /* Notre histoire, a popup over the one page. Ghady, 2026-12-15: "I'm thinking if we keep the about in the footer and have it
    like a popup cause its nice to add it but ot doesnt fit the website", then "Yes, build it" on the picture of it. Every
-   Notre histoire link opens it: the top bar's, the menu's, the footer's. It pours open and shut the way the menu does
-   (menu.css): chocolate runs down the card and leaves the story behind it on the page's cream, and a glaze stays along the
-   top with the name and Fermer. The movement is pop.js.
-   Bottom to top inside the card: the story in its sliding window, the pour (canvas), the resting glaze, the name and Fermer.
+   Notre histoire link opens it: the top bar's, the menu's, the footer's. Classic since 2026-12-17 (Elie, through Ghady: no
+   chocolate pour, no drips): a straight chocolate band along the top with the name and Fermer, the story on the page's
+   cream under it. It fades in and out (pop.js).
    The dark backing runs on under Safari's bar (--under), as the menu does, so the page never shows below it. */
 .pop{position:fixed;inset:0;z-index:60;width:100%;height:calc(100% + var(--under,0px));max-width:none;max-height:none;margin:0;border:0;
   padding:clamp(.85rem,3vw,2.5rem) clamp(.85rem,3vw,2.5rem) calc(clamp(.85rem,3vw,2.5rem) + var(--under,0px));
@@ -15,15 +14,11 @@
 /* the card has no paper of its own: the paper is the story's, and arrives with it */
 .pop__card{position:relative;margin:auto;width:min(100%,1040px);border-radius:1rem;overflow:hidden;overflow:clip;isolation:isolate;
   box-shadow:0 2rem 4rem -1.5rem rgba(20,8,2,.55);--top-h:3.6rem}
-.pop__pan{position:relative;z-index:0;overflow:hidden;overflow:clip}   /* the window the story is uncovered through (pop.js) */
-.pop__choc{position:absolute;z-index:1;left:0;top:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
-.pop__glaze{position:absolute;z-index:2;left:0;top:0;width:100%;height:6rem;overflow:visible;pointer-events:none;max-width:none;
-  filter:drop-shadow(0 8px 8px rgba(74,32,10,.22))}
-.pop.is-pouring .pop__pan,.pop.is-pouring .pop__in{will-change:transform}
+.pop__pan{position:relative;z-index:0;overflow:hidden;overflow:clip}
 
-/* the glaze along the top carries the name and Fermer, as the menu's does */
+/* the band along the top carries the name and Fermer, as the menu's does */
 .pop__top{position:absolute;z-index:3;top:0;left:0;right:0;height:var(--top-h);display:flex;align-items:center;justify-content:space-between;
-  padding:0 .65rem 0 1.6rem;color:var(--cream)}
+  padding:0 .65rem 0 1.6rem;background:#8a3d17;color:var(--cream)}
 .pop__k{margin:0;font:600 .7rem/1 var(--body);letter-spacing:.32em;text-transform:uppercase}
 /* Fermer: a cream pill; its two lines cross once the story is open, and turn under the mouse */
 .pop__close{display:inline-flex;align-items:center;gap:.55rem;height:2.3rem;padding:0 1rem;border:0;border-radius:999px;background:var(--cream);
@@ -48,27 +43,31 @@
 .pop.is-arriving .hist__ph img{transition:none}
 .hist__txt{align-self:center;padding:clamp(2.8rem,5vw,3.6rem) clamp(1.8rem,3.4vw,3.2rem) clamp(2rem,3.4vw,2.8rem)}
 .pop h2{font-size:min(var(--fs-h2),3.9rem);margin:0 0 .42em}
-.hist__lead{max-width:36ch;margin:0 0 1.4rem;font-size:clamp(1rem,.92rem + .3vw,1.12rem);line-height:1.5;color:var(--ink-2)}
+/* Elie's own story (2026-12-17, word for word): the line under the title, three short paragraphs, and his closing line in the
+   title's letters. It replaced one line of ours and the three countries on a thread */
+.hist__lead{max-width:34ch;margin:0 0 1.15rem;text-wrap:balance;font-size:clamp(1.02rem,.94rem + .3vw,1.14rem);line-height:1.45;font-weight:600;color:var(--ink)}
+.hist__body{max-width:46ch}
+.hist__body p{margin:0 0 .75em;font-size:clamp(.94rem,.9rem + .15vw,1rem);line-height:1.6;color:var(--ink-2)}
+.hist__sign{max-width:24ch;text-wrap:balance;margin:1.15rem 0 1.6rem;font:400 clamp(1.18rem,1rem + .55vw,1.45rem)/1.22 var(--disp);color:var(--choc)}
 
-/* where the chocolate comes from: three countries on a thread, a drop on each (pop.js). Each name rises in its own mask,
-   with room for Gloock's g and q as the titles have (site.js) */
-.hist__o{position:relative;list-style:none;margin:0 0 1.8rem;padding:1.45rem 0 0;display:grid;grid-template-columns:repeat(3,auto);
-  justify-content:start;column-gap:clamp(1.3rem,2.6vw,2.4rem)}
-.hist__o li{display:flex;flex-direction:column;gap:.35rem;min-width:0}
-.hist__o b{display:block;overflow:hidden;overflow:clip;padding:0 .12em .16em;margin:0 -.12em -.16em;font:400 clamp(1.4rem,1.05rem + 1vw,2rem)/1 var(--disp);color:var(--ink)}
-.hist__o b i{display:block;font-style:normal}
-.hist__o span{font-size:.84rem;line-height:1.3;color:var(--ink-2)}
-.hist__fil{position:absolute;left:0;top:0;height:22px;overflow:visible;pointer-events:none}
-.hist__fil path{fill:none;stroke:var(--choc);stroke-width:2;stroke-linecap:round}
-.hist__fil circle{fill:var(--choc)}
+/* Instagram, and a second Fermer when the story is longer than the window (is-long): on a phone the one in the band scrolls
+   away with the top of the card. Small and underlined, as Retourner on the Noël cards */
+.hist__txt .btns{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.5rem}
+.pop__fin{display:none;padding:.6rem .15rem;border:0;background:none;color:var(--ink-2);font:600 .84rem/1 var(--body);
+  text-decoration:underline;text-underline-offset:.22em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s}
+.pop.is-long .pop__fin{display:inline-block}
+@media (hover:hover){.pop__fin:hover{color:var(--choc)}}
+.pop__fin:active{color:var(--choc)}
+.pop__fin:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
 
-/* tablet upright: one column, the photo a band under the glaze */
+/* tablet upright: one column, the photo a strip under the band */
 @media (max-width:1100px) and (orientation:portrait){
   .pop__card{width:min(100%,620px)}
   .pop__in{grid-template-columns:1fr}
   .hist__ph{min-height:0;height:min(34svh,58vw)}
 }
-/* PHONE: the card, one screen. Fermer is its cross alone, cream on the glaze, as on the menu */
+/* PHONE: Fermer is its cross alone, cream on the band, as on the menu. Elie's whole story is longer than one screen: the
+   card scrolls inside the popup (is-long, below) and never hides a word of it */
 @media (max-width:760px) and (orientation:portrait){
   .pop{padding:.75rem .75rem calc(.75rem + var(--under,0px))}
   .pop__card{--top-h:3.2rem;border-radius:.9rem}
@@ -76,16 +75,14 @@
   .pop__close,.pop__close:hover{width:2.6rem;height:2.6rem;padding:0;justify-content:center;background:none;color:var(--cream)}
   .pop__close span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .pop__close i{width:20px}
-  /* his face is at the very top of the photo: on a phone the photo sits in its own frame below the drips, not under them */
-  .hist__ph{height:min(28svh,58vw);margin:2.65rem .8rem 0;border-radius:.65rem}
+  /* his face is at the very top of the photo: on a phone the photo sits in its own frame under the band */
+  .hist__ph{height:min(28svh,58vw);margin:.8rem .8rem 0;border-radius:.65rem}
   .hist__ph img{object-position:50% 4%}
   .hist__txt{padding:1.3rem 1.25rem 1.4rem}
   .pop h2{font-size:clamp(2rem,9vw,2.5rem)}
-  .hist__more{display:none}
-  .hist__lead{margin-bottom:.4rem;font-size:.98rem}
-  .hist__o{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.8rem;padding-top:1.3rem;margin-bottom:1.25rem}
-  .hist__o b{font-size:min(1.36rem,5.8vw)}   /* Belgique fits a third down to 320 wide */
-  .hist__o span{font-size:.74rem}
+  .hist__lead{margin-bottom:.9rem;font-size:1rem}
+  .hist__body p{font-size:.94rem;line-height:1.55}
+  .hist__sign{margin:1rem 0 1.3rem;font-size:1.22rem}
 }
 /* a window shorter than the story (a phone on its side, a small laptop): it scrolls inside the popup, and only there (pop.js) */
 .pop.is-long{overflow-y:auto}

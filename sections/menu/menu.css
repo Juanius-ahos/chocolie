@@ -1,8 +1,6 @@
-/* The phone menu. Ghady, 2026-12-14: "the menu should open like the same transition as the chocolate melt it should also
-   have the white / beinge background color and not the blue". Chocolate runs down from the top of the screen and off its
-   bottom, and leaves the menu behind it on the page's own cream; a glaze stays along the top, as on the Commander button,
-   and carries the name and the cross. Closing pours again and leaves the page. The movement is menu.js.
-   Bottom to top: the cream page in its sliding window, the pour (canvas), the resting glaze, the name and the cross.
+/* The phone menu. Ghady, 2026-12-14: "it should also have the white / beinge background color and not the blue". Since
+   2026-12-17 it is classic (Elie, through Ghady: no chocolate pour, no drips): the page's cream under a straight chocolate
+   band that carries the name and the cross. It fades in and out (menu.js).
    Loaded after site.css, whose .sheet is the old blue one (the real pages still use it). */
 .sheet{background:none;color:var(--ink);--fg:var(--ink);--ring:var(--ink);padding:0;opacity:1;transition:none;overflow:hidden;touch-action:none;
   height:calc(100% + var(--under));-webkit-tap-highlight-color:transparent}   /* it runs on under Safari's bar, as the landing does */
@@ -12,12 +10,9 @@
 .sheet__pan{position:absolute;z-index:-2;inset:0;overflow:hidden}
 .sheet__in{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--paper);
   padding:calc(var(--hdr-h) + 3.4rem) var(--gutter) calc(var(--under) + 2rem + env(safe-area-inset-bottom))}
-.sheet__choc{position:absolute;z-index:-1;left:0;top:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
-.sheet__glaze{position:absolute;z-index:1;left:0;top:0;width:100%;height:12rem;overflow:visible;pointer-events:none;max-width:none;filter:drop-shadow(0 9px 9px rgba(74,32,10,.2))}
-.is-pouring .sheet__pan,.is-pouring .sheet__in,.is-pouring li,.is-pouring .sheet__foot{will-change:transform}
 .sheet:focus{outline:none}
 
-/* its plain chocolate goes under the glaze and what it carries goes over it, so it must not become a layer of its own */
+/* the band: straight, the chocolate the glaze used to hang from */
 .sheet__top{position:absolute;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 4.3rem);padding:calc(env(safe-area-inset-top) + .6rem) var(--gutter) 0;
   background:#8a3d17;display:flex;align-items:center;justify-content:space-between;color:var(--cream);--ring:var(--cream)}
 .sheet__top :focus-visible{outline-color:var(--cream)}

@@ -1,5 +1,5 @@
 ﻿Maison Chocolie, the website
-Handed over 2026-12-15.
+Handed over 2026-12-17.
 
 WHAT THIS IS
 The whole site is one page: index.html, with its styles, scripts, pictures and
