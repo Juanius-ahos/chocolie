@@ -38,7 +38,7 @@ Ouvrez **La saison** : changez le titre, le texte et les 4 cartes. Après Noël,
 
 ## Bon à savoir
 - Photos : JPG, PNG ou WebP, 15 Mo au maximum.
-- Un mot entre \*étoiles\* est mis en valeur dans les grands titres.
+- Un mot écrit \*comme ceci\* est mis en valeur dans les grands titres.
 - N'écrivez rien de confidentiel, même dans un brouillon : les fichiers du site sont publics.
 - Un changement n'apparaît pas après cinq minutes ? Vérifiez que le nom et la photo sont remplis. Sinon, contactez ahos.xyz.
 - Une erreur ? Rien n'est perdu : chaque version est gardée et peut être remise.

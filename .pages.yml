@@ -166,7 +166,7 @@ content:
             label: Grande phrase
             type: string
             required: true
-            description: Un mot entre *étoiles* est mis en couleur.
+            description: Un mot écrit \*comme ceci\* est mis en couleur.
             options:
               maxlength: 80
           - name: bouton
@@ -354,7 +354,7 @@ content:
             label: Grand titre
             type: string
             required: true
-            description: Un mot entre *étoiles* est mis en valeur.
+            description: Un mot écrit \*comme ceci\* est mis en valeur.
             options:
               maxlength: 45
           - name: texte
@@ -419,7 +419,7 @@ content:
             label: Titre
             type: text
             required: true
-            description: Deux lignes courtes. Un mot entre *étoiles* est mis en valeur.
+            description: Deux lignes courtes. Un mot écrit \*comme ceci\* est mis en valeur.
             options:
               maxlength: 45
           - name: texte
@@ -481,7 +481,7 @@ content:
             label: Titre
             type: text
             required: true
-            description: Deux lignes courtes. Un mot entre *étoiles* est mis en valeur.
+            description: Deux lignes courtes. Un mot écrit \*comme ceci\* est mis en valeur.
             options:
               maxlength: 45
           - name: accroche
