@@ -1,0 +1,35 @@
+{
+  "surtitre": "Cadeaux d'entreprise",
+  "titre": "Votre *logo*, nos chocolats.",
+  "texte": "Des chocolats à vos couleurs, dans votre emballage, avec votre ruban, votre message et le logo de votre société. Sans minimum.",
+  "coffrets": [
+    {
+      "nom": "Assortiment Prestige",
+      "texte": "Rochers et créations fourrées.",
+      "prix": "Sur devis",
+      "photo": "/photos/assortiment-prestige.webp",
+      "description_photo": "Coffret bleu canard à compartiments : rochers, bonbons emballés d'or, d'argent et de vert, anneaux roses"
+    },
+    {
+      "nom": "TrioChic",
+      "texte": "Mini tablettes, trois recettes.",
+      "prix": "Sur devis",
+      "photo": "/photos/triochic.webp",
+      "description_photo": "Boîte blanche de mini tablettes de chocolat garnies de fruits secs, à côté d'amandes et de noix de pécan"
+    },
+    {
+      "nom": "Teddy Bear",
+      "texte": "Trois oursons, trois saveurs.",
+      "prix": "Sur devis",
+      "photo": "/photos/teddy-bear.webp",
+      "description_photo": "Trois oursons en chocolat, noir, blanc et au lait, dans une boîte blanche"
+    },
+    {
+      "nom": "Les trésors de Noël",
+      "texte": "Bonbons en chocolat, quatre associations.",
+      "prix": "Sur devis",
+      "photo": "/photos/tresors-de-noel.webp",
+      "description_photo": "Boîte turquoise de seize bonbons turquoise, rouges, corail et blancs, posée sur un fond crème"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "visible": true,
+  "decor_noel": true,
+  "surtitre": "La saison",
+  "titre": "Noël 2026",
+  "texte": "Douceurs, Trésors, Snow Bomb, Cloches. Les créations des fêtes, faites main à Pointe-Noire.",
+  "cartes": [
+    {
+      "nom": "Les douceurs de Noël",
+      "texte": "Boules en chocolat, quatre associations : coco, café Arabica, baklava pistache, praliné noisette.",
+      "photo": "/photos/douceurs-de-noel-16.webp",
+      "description_photo": "Boîte turquoise de boules de Noël en chocolat noir, au lait, blanc et caramel, pailletées d'or"
+    },
+    {
+      "nom": "Les trésors de Noël",
+      "texte": "Quatre associations : noir 80 % Chuao, blanc coco, Zéphyr praliné noisette, lait pistache.",
+      "photo": "/photos/tresors-de-noel.webp",
+      "description_photo": "Boîte turquoise de bonbons en chocolat aux coques peintes turquoise, rouges, roses et blanches, à côté de grains de café"
+    },
+    {
+      "nom": "Snow Bomb",
+      "texte": "Une bombe en chocolat décorée de flocons, au cœur fondant de marshmallow.",
+      "photo": "/photos/snow-bomb.webp",
+      "description_photo": "Sphère en chocolat au lait rayée de chocolat blanc, décorée de flocons de neige en chocolat blanc et de perles"
+    },
+    {
+      "nom": "Les cloches de Noël",
+      "texte": "Un duo de cloches : noir 80 % à la guimauve, lait au baklava pistache.",
+      "photo": "/photos/cloches-de-noel.webp",
+      "description_photo": "Deux cloches en chocolat à nœud, l'une noire, l'autre au lait, pailletées d'or, dans une boîte blanche sur papier rouge"
+    }
+  ]
+}

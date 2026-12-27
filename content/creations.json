@@ -1,0 +1,76 @@
+{
+  "liste": [
+    {
+      "nom": "Dubai chocolate",
+      "nom_court": "Dubai",
+      "categorie": "Tablette",
+      "photo": "/photos/dubai-chocolate.webp",
+      "description_photo": "Tablette de chocolat au lait éclaboussée de blanc, de turquoise et de rouge, cassée sur son cœur de pistache, entourée de pistaches",
+      "visible": true
+    },
+    {
+      "nom": "Les trésors de Noël",
+      "nom_court": "Trésors",
+      "categorie": "Noël 2026",
+      "photo": "/photos/tresors-de-noel.webp",
+      "description_photo": "Boîte turquoise de bonbons en chocolat aux coques peintes turquoise, rouges, roses et blanches, à côté de grains de café",
+      "visible": true
+    },
+    {
+      "nom": "Snow Bomb",
+      "nom_court": "Snow Bomb",
+      "categorie": "Noël 2026",
+      "photo": "/photos/snow-bomb.webp",
+      "description_photo": "Sphère en chocolat au lait rayée de chocolat blanc, décorée de flocons de neige en chocolat blanc et de perles",
+      "visible": true
+    },
+    {
+      "nom": "Assortiment Prestige",
+      "nom_court": "Prestige",
+      "categorie": "Coffret",
+      "photo": "/photos/assortiment-prestige.webp",
+      "description_photo": "Coffret bleu canard à compartiments : rochers, bonbons emballés d'or, d'argent et de vert, anneaux roses",
+      "visible": true
+    },
+    {
+      "nom": "Ruby chocolate",
+      "nom_court": "Ruby",
+      "categorie": "Tablette",
+      "photo": "/photos/ruby-chocolate.webp",
+      "description_photo": "Tablette de chocolat ruby rose parsemée de baies rouges, de cranberries et de copeaux de coco",
+      "visible": true
+    },
+    {
+      "nom": "Les cloches de Noël",
+      "nom_court": "Cloches",
+      "categorie": "Noël 2026",
+      "photo": "/photos/cloches-de-noel.webp",
+      "description_photo": "Deux cloches en chocolat à nœud, l'une noire, l'autre au lait, pailletées d'or, dans une boîte blanche sur papier rouge",
+      "visible": true
+    },
+    {
+      "nom": "Teddy Bear",
+      "nom_court": "Teddy",
+      "categorie": "Coffret",
+      "photo": "/photos/teddy-bear.webp",
+      "description_photo": "Trois oursons en chocolat, noir, blanc et au lait, dans une boîte blanche",
+      "visible": true
+    },
+    {
+      "nom": "Les douceurs de Noël",
+      "nom_court": "Douceurs",
+      "categorie": "Noël 2026",
+      "photo": "/photos/douceurs-de-noel-16.webp",
+      "description_photo": "Boîte turquoise de boules de Noël en chocolat noir, au lait, blanc et caramel, pailletées d'or",
+      "visible": true
+    },
+    {
+      "nom": "TrioChic",
+      "nom_court": "TrioChic",
+      "categorie": "Coffret",
+      "photo": "/photos/triochic.webp",
+      "description_photo": "Boîte blanche de mini tablettes de chocolat garnies de fruits secs, à côté d'amandes et de noix de pécan",
+      "visible": true
+    }
+  ]
+}

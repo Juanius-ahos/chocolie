@@ -1,0 +1,154 @@
+# The form Elie sees in Pages CMS (https://app.pagescms.org). tools/build.mjs turns content/ into the site.
+media:
+  - name: photos
+    label: Photos
+    input: photos
+    output: /photos
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 15MB
+
+settings:
+  config: false
+
+content:
+  - name: articles
+    label: Articles
+    icon: News01
+    type: collection
+    path: content/articles
+    filename: '{year}-{month}-{day}-{primary}.md'
+    create: { label: Nouvel article }
+    view:
+      fields: [titre, date, en_ligne]
+      primary: titre
+      sort: [date, titre]
+      default: { sort: date, order: desc }
+    operations: { rename: false }
+    fields:
+      - { name: titre, label: Titre, type: string, required: true, options: { maxlength: 90 } }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: photo, label: Photo principale, type: image, description: "En largeur de préférence. JPG, PNG ou WebP." }
+      - { name: description_photo, label: Ce que montre la photo, type: string, description: "Une phrase, pour Google et les personnes malvoyantes." }
+      - { name: resume, label: Résumé, type: text, description: "Une ou deux phrases, visibles dans la liste et quand on partage le lien.", options: { maxlength: 220 } }
+      - { name: body, label: Texte de l'article, type: rich-text, required: true }
+      - { name: en_ligne, label: Mettre en ligne, type: boolean, default: false, description: "Désactivé : brouillon, l'article n'est pas sur le site." }
+
+  - name: creations
+    label: Nos créations
+    icon: GridView
+    type: file
+    path: content/creations.json
+    operations: { create: false, delete: false }
+    fields:
+      - name: liste
+        label: Chocolats
+        description: "Dans l'ordre du site. Gardez-en au moins 3 visibles."
+        type: object
+        list:
+          min: 3
+          max: 30
+          collapsible: { collapsed: true, summary: "{index}. {nom}" }
+        fields:
+          - { name: nom, label: Nom, type: string, required: true, description: "Il est repris dans le message de commande WhatsApp.", options: { maxlength: 40 } }
+          - { name: nom_court, label: Nom court, type: string, description: "Un seul mot si possible : c'est le grand nom doré.", options: { maxlength: 12 } }
+          - { name: categorie, label: Petite ligne sous le nom, type: string, description: "Par exemple : Tablette, Coffret, ou un prix.", options: { maxlength: 30 } }
+          - { name: photo, label: Photo, type: image, required: true, description: "En hauteur (portrait). Le site la recadre et l'allège." }
+          - { name: description_photo, label: Ce que montre la photo, type: string }
+          - { name: visible, label: Visible sur le site, type: boolean, default: true }
+
+  - name: saison
+    label: La saison
+    icon: Calendar03
+    type: file
+    path: content/saison.json
+    operations: { create: false, delete: false }
+    fields:
+      - { name: visible, label: Afficher cette partie, type: boolean, default: true }
+      - { name: decor_noel, label: "Décor de Noël (neige et boules)", type: boolean, default: true, description: "À désactiver après les fêtes." }
+      - { name: surtitre, label: Petit titre, type: string, options: { maxlength: 40 } }
+      - { name: titre, label: Grand titre, type: string, required: true, description: "Par exemple : Saint-Valentin", options: { maxlength: 24 } }
+      - { name: texte, label: Texte, type: text, options: { maxlength: 160 } }
+      - name: cartes
+        label: Les 4 cartes
+        type: object
+        list:
+          min: 4
+          max: 4
+          collapsible: { collapsed: true, summary: "{index}. {nom}" }
+        fields:
+          - { name: nom, label: Nom, type: string, required: true, options: { maxlength: 30 } }
+          - { name: texte, label: Texte au dos de la carte, type: text, required: true, options: { maxlength: 120 } }
+          - { name: photo, label: Photo, type: image, required: true, description: "En hauteur (portrait)." }
+          - { name: description_photo, label: Ce que montre la photo, type: string }
+
+  - name: cadeaux
+    label: Cadeaux d'entreprise
+    icon: GiftIcon
+    type: file
+    path: content/cadeaux.json
+    operations: { create: false, delete: false }
+    fields:
+      - { name: surtitre, label: Petit titre, type: string, options: { maxlength: 40 } }
+      - { name: titre, label: Grand titre, type: string, required: true, description: "Un mot entre *étoiles* est mis en valeur.", options: { maxlength: 45 } }
+      - { name: texte, label: Texte, type: text, options: { maxlength: 220 } }
+      - name: coffrets
+        label: Les 4 coffrets
+        type: object
+        list:
+          min: 4
+          max: 4
+          collapsible: { collapsed: true, summary: "{index}. {nom}" }
+        fields:
+          - { name: nom, label: Nom, type: string, required: true, options: { maxlength: 26 } }
+          - { name: texte, label: Petite description, type: string, options: { maxlength: 45 } }
+          - { name: prix, label: Prix, type: string, description: "Par exemple : Sur devis", options: { maxlength: 20 } }
+          - { name: photo, label: Photo, type: image, required: true, description: "En hauteur (portrait)." }
+          - { name: description_photo, label: Ce que montre la photo, type: string }
+
+  - name: accueil
+    label: Accueil
+    icon: Home01
+    type: file
+    path: content/accueil.json
+    operations: { create: false, delete: false }
+    fields:
+      - { name: surtitre, label: Petit titre, type: string, options: { maxlength: 70 } }
+      - { name: titre, label: Grande phrase, type: string, required: true, description: "Un mot entre *étoiles* est mis en couleur.", options: { maxlength: 80 } }
+
+  - name: histoire
+    label: Notre histoire
+    icon: BookOpen01
+    type: file
+    path: content/histoire.json
+    operations: { create: false, delete: false }
+    fields:
+      - { name: titre, label: Titre, type: text, required: true, description: "Deux lignes courtes. Un mot entre *étoiles* est mis en valeur.", options: { maxlength: 45 } }
+      - { name: accroche, label: Première phrase, type: string, options: { maxlength: 120 } }
+      - { name: texte, label: Texte, type: text, required: true, description: "Laissez une ligne vide entre deux paragraphes." }
+      - { name: signature, label: Dernière phrase, type: string, options: { maxlength: 120 } }
+
+  - name: contact
+    label: Contact
+    icon: Call02
+    type: file
+    path: content/contact.json
+    operations: { create: false, delete: false }
+    fields:
+      - name: whatsapp
+        label: Numéro WhatsApp
+        type: string
+        required: true
+        description: "Toutes les commandes du site arrivent sur ce numéro. Avec l'indicatif, par exemple +242 05 539 8169."
+        pattern: { regex: '^\+[0-9][0-9 ]{8,20}$', message: "Commencez par + et l'indicatif, puis des chiffres." }
+      - name: instagram
+        label: Nom Instagram
+        type: string
+        required: true
+        description: "Sans le @."
+        pattern: { regex: '^[A-Za-z0-9._]+$', message: "Seulement le nom, sans @ ni lien." }
+      - name: email
+        label: E-mail
+        type: string
+        required: true
+        pattern: { regex: '^[^\s@]+@[^\s@]+\.[^\s@]+$', message: "Cette adresse e-mail n'est pas complète." }
