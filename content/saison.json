@@ -4,6 +4,9 @@
   "surtitre": "La saison",
   "titre": "Noël 2026",
   "texte": "Douceurs, Trésors, Snow Bomb, Cloches. Les créations des fêtes, faites main à Pointe-Noire.",
+  "bouton": "Voir la collection",
+  "bouton_lien": "",
+  "astuce": "Touchez une carte pour la retourner",
   "cartes": [
     {
       "nom": "Les douceurs de Noël",

@@ -1,7 +1,9 @@
 {
+  "visible": true,
   "surtitre": "Cadeaux d'entreprise",
   "titre": "Votre *logo*, nos chocolats.",
   "texte": "Des chocolats à vos couleurs, dans votre emballage, avec votre ruban, votre message et le logo de votre société. Sans minimum.",
+  "bouton": "Demander un devis",
   "coffrets": [
     {
       "nom": "Assortiment Prestige",

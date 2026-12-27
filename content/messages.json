@@ -1,0 +1,7 @@
+{
+  "general": "Bonjour Chocolie, je souhaite passer une commande.",
+  "commande": "Bonjour Chocolie, je souhaite commander : {nom}.",
+  "cadeau": "Bonjour Chocolie, je souhaite offrir des chocolats en cadeau.",
+  "devis": "Bonjour Chocolie, je souhaite un devis pour des coffrets personnalisés (logo, couleurs, emballage, ruban, message).",
+  "devis_coffret": "Bonjour Chocolie, je souhaite un devis pour : {nom}, avec notre logo."
+}

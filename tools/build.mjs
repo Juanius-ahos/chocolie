@@ -1,6 +1,7 @@
 /* Builds the site into dist/.
    index.html stays a complete page. Each <!--e:key-->...<!--/e--> in it is filled from content/ (what Elie edits in
-   Pages CMS, form in .pages.yml), articles in content/articles become /journal/. A bad item (no name, unreadable photo)
+   Pages CMS, form in .pages.yml), articles in content/articles become /journal/, files in content/pages become pages of
+   their own, made of blocks. A bad item (no name, unreadable photo)
    is left out with a warning; broken files or missing markers stop the build, and the site online stays as it was. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,6 +21,7 @@ const str = v => (v == null ? '' : String(v)).trim();
 const esc = v => str(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const line = v => esc(v).replace(/\s*\r?\n\s*/g, ' ');
 const rich = (v, open, close) => esc(v).replace(/\*([^*\n]+)\*/g, `${open}$1${close}`).replace(/\r?\n/g, '<br>');
+const or = (v, d) => str(v) || d;
 const hl = v => rich(v, '<span class="hl">', '</span>');
 const hash = b => createHash('sha1').update(b).digest('hex').slice(0, 8);
 const slugify = s => str(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -77,15 +79,29 @@ const usable = async (list, where) => {
 };
 
 /* ---------- content ---------- */
+const atelier = json('atelier'), menu = json('menu'), messages = json('messages'), google = json('google'), carnet = json('journal'), introuvable = json('introuvable');
 const accueil = json('accueil'), saison = json('saison'), cadeaux = json('cadeaux'), histoire = json('histoire'), contact = json('contact');
-const creations = await usable(json('creations').liste, 'Créations');
+const collection = json('creations'), creations = await usable(collection.liste, 'Créations');
 const cartes = await usable(saison.cartes, 'Saison'), coffrets = await usable(cadeaux.coffrets, 'Cadeaux');
 if (creations.length < 3) throw new Error('Il faut au moins 3 créations visibles.');
-if (coffrets.length !== 4) throw new Error('La partie Cadeaux a besoin de 4 coffrets complets.');
+if (cadeaux.visible !== false && coffrets.length !== 4) throw new Error('La partie Cadeaux a besoin de 4 coffrets complets.');
 if (saison.visible !== false && cartes.length !== 4) throw new Error('La partie Saison a besoin de 4 cartes complètes.');
 const court = p => str(p.nom_court) || str(p.nom);
 const wa = t => `https://wa.me/242055398169?text=${encodeURIComponent(t)}`;
-const commander = n => wa(`Bonjour Chocolie, je souhaite commander : ${str(n)}.`);
+const CATALOGUE = 'https://wa.me/c/242055398169';
+const named = (t, d, n) => { const m = or(t, d); return m.includes('{nom}') ? m.replaceAll('{nom}', str(n)) : `${m} ${str(n)}`; };
+const commander = n => wa(named(messages.commande, 'Bonjour Chocolie, je souhaite commander : {nom}.', n));
+const cmd = or(menu.commander, 'Commander'), cmdLong = or(menu.commander_long, 'Commander sur WhatsApp');
+/* where a button leads: a full address, a page of the site ("mariages" or "/mariages/"), or nothing for the default */
+const lien = (v, d) => {
+  const l = str(v);
+  if (!l) return d;
+  if (/^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i.test(l)) return esc(l.replace(/^https?:\/\/(www\.)?maisonchocolie\.com/i, '') || '/');
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(l)) return 'mailto:' + esc(l);
+  if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(l)) return 'https://' + esc(l);
+  if (/^[\w\s'À-ÿ-]+$/.test(l)) return `/${slugify(l)}/`;
+  warn(`Lien non reconnu : ${l}`); return d;
+};
 
 /* ---------- articles ---------- */
 const md = new Marked({
@@ -125,6 +141,78 @@ for (const f of fs.readdirSync('content/articles').filter(f => f.endsWith('.md')
 }
 articles.sort((a, b) => b.iso.localeCompare(a.iso) || a.slug.localeCompare(b.slug));
 
+/* ---------- pages made of blocks ---------- */
+const go = (b, kind = '') => {
+  const texte = str(b.bouton) || (kind ? cmdLong : '');
+  if (!texte) return '';
+  const vers = lien(b.lien, '');   // gold means order: any other link is brown
+  return `<p class="bl__go"><a class="cta nappe${vers ? ' nappe--blanc cta--s' : ''}" href="${vers || wa(or(b.message, 'Bonjour Chocolie, je souhaite passer une commande.'))}">${line(texte)}</a></p>`;
+};
+const head = b => str(b.titre) ? `<h2>${hl(b.titre)}</h2>` : '';
+const youtube = u => (str(u).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/) || [])[1];
+const BLOCS = {
+  texte: async b => `${head(b)}<div class="art__body">${await md.parse(str(b.texte))}</div>${go(b)}`,
+  photo_texte: async b => `<figure class="bl__ph">${pic(await picture(b.photo), b.description_photo || b.titre, '(max-width: 760px) 92vw, 46vw')}</figure><div class="bl__txt">${head(b)}<div class="art__body">${await md.parse(str(b.texte))}</div>${go(b)}</div>`,
+  photo: async b => `<figure class="bl__ph">${pic(await picture(b.photo), b.description_photo || b.legende, '92vw')}${str(b.legende) ? `<figcaption>${line(b.legende)}</figcaption>` : ''}</figure>`,
+  galerie: async b => {
+    const li = [];
+    for (const p of b.photos || []) try { li.push(`<li><figure>${pic(await picture(p.photo), p.legende, '(max-width: 760px) 46vw, 30vw')}${str(p.legende) ? `<figcaption>${line(p.legende)}</figcaption>` : ''}</figure></li>`); } catch (e) { warn(`Galerie : ${e.message}`); }
+    if (!li.length) throw new Error('aucune photo');
+    return `${head(b)}<ul class="bl__gal">${li.join('')}</ul>`;
+  },
+  produits: async b => {
+    const li = await usable(b.produits, 'Produits');
+    if (!li.length) throw new Error('aucun produit complet');
+    return `${head(b)}<ul class="bl__prod">${li.map(p => `<li>${img(p.base, '(max-width: 760px) 46vw, 23vw', p.description_photo || p.nom)}<h3>${line(p.nom)}</h3>${str(p.texte) ? `<p>${line(p.texte)}</p>` : ''}${str(p.prix) ? `<p class="bl__prix">${line(p.prix)}</p>` : ''}<a class="cta cta--s nappe" href="${commander(p.nom)}" aria-label="${line(cmd)} ${line(p.nom)} sur WhatsApp">${line(cmd)}</a></li>`).join('')}</ul>`;
+  },
+  questions: async b => {
+    const q = [];
+    for (const x of b.questions || []) if (str(x.question) && str(x.reponse)) q.push(`<details><summary>${line(x.question)}</summary><div class="art__body">${await md.parse(str(x.reponse))}</div></details>`);
+    if (!q.length) throw new Error('aucune question complète');
+    return `${head(b)}<div class="bl__faq">${q.join('')}</div>`;
+  },
+  citation: async b => { if (!str(b.texte)) throw new Error('texte manquant'); return `<figure class="bl__cit"><blockquote>${line(b.texte)}</blockquote>${str(b.auteur) ? `<figcaption>${line(b.auteur)}</figcaption>` : ''}</figure>`; },
+  video: async b => {
+    const id = youtube(b.lien);
+    if (!id) throw new Error('lien YouTube non reconnu');
+    return `${head(b)}<div class="bl__vid"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${line(b.titre) || 'Vidéo'}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+  },
+  bouton: async b => `${head(b)}${go(b, 'bouton')}`
+};
+const blocs = async (list, where) => {
+  let out = '';
+  for (const b of list || []) {
+    if (!b || b.visible === false) continue;
+    const kind = str(b._block);
+    try {
+      if (!Object.hasOwn(BLOCS, kind)) throw new Error('type inconnu');
+      out += `\n    <section class="bl bl--${kind}${b.photo_a_droite === true ? ' bl--droite' : ''}">${await BLOCS[kind](b)}</section>`;
+    } catch (e) { warn(`${where} : un bloc « ${kind || '?'} » n'est pas affiché (${e.message})`); }
+  }
+  return out;
+};
+const pages = [];
+for (const f of fs.existsSync('content/pages') ? fs.readdirSync('content/pages').filter(f => f.endsWith('.md')).sort() : []) {
+  try {
+    const m = fs.readFileSync(`content/pages/${f}`, 'utf8').replace(/^\uFEFF/, '').match(/^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/);
+    if (!m) throw new Error('fichier illisible');
+    const p = load(m[1]) || {}, slug = slugify(path.parse(f).name);
+    if (p.en_ligne !== true) continue;
+    if (!str(p.titre)) throw new Error('titre manquant');
+    if (!slug || ['journal', 'content', 'photos', 'index', 'dist'].includes(slug) || fs.existsSync(path.join(OUT, slug))) throw new Error(`adresse déjà prise : ${slug}`);
+    let photo = null;
+    if (str(p.photo)) { try { photo = await picture(p.photo); } catch (e) { warn(`Page « ${p.titre} » : ${e.message}`); } }
+    pages.push({ ...p, slug, url: `/${slug}/`, image: photo, nom: or(p.nom_menu, str(p.titre).replace(/\*/g, '')), corps: await blocs(p.blocs, `Page « ${p.titre} »`) });
+  } catch (e) { warn(`La page ${f} n'est pas affichée (${e.message})`); }
+}
+pages.sort((a, b) => (Number(a.ordre) || 99) - (Number(b.ordre) || 99) || a.nom.localeCompare(b.nom, 'fr'));
+/* the bar holds two more names at most; the others still go in the footer */
+const enHaut = pages.filter(p => p.menu === 'menu').slice(0, 2), enBas = pages.filter(p => p.menu !== 'non');
+if (pages.filter(p => p.menu === 'menu').length > 2) warn('Le menu du haut montre 2 pages au maximum. Les autres sont en bas du site.');
+const accueilBlocs = await blocs(accueil.blocs, 'Accueil');
+const cssLink = f => `<link rel="stylesheet" href="/${f}?v=${hash(fs.readFileSync(f))}">\n`;
+const plus = pages.length > 0 || accueilBlocs || ['facebook', 'tiktok', 'adresse', 'horaires'].some(k => str(contact[k]));
+
 /* ---------- the page ---------- */
 const sizesTile = [['', '(max-width: 760px) 92vw, (max-width: 1100px) 54vw, 37vw'], ['', '(max-width: 760px) 82vw, (max-width: 1100px) 39vw, 24vw'],
   ['(max-width: 760px)', '(max-width: 1100px) 30vw, 21vw'], ['(max-width: 760px) and (orientation: portrait)', '(max-width: 760px) 92vw, (max-width: 1100px) 30vw, 21vw']];
@@ -139,18 +227,28 @@ const tile = (c, i) => {
           <h3>${line(c.nom)}</h3>
           <p class="tile__line">${line(c.texte)}</p>
           <p class="tile__price">${line(c.prix) || 'Sur devis'}</p>
-          <a class="cta cta--s nappe tile__go" href="${wa(`Bonjour Chocolie, je souhaite un devis pour : ${str(c.nom)}, avec notre logo.`)}" aria-label="Commander ${line(c.nom)} sur WhatsApp">Commander</a>
+          <a class="cta cta--s nappe tile__go" href="${wa(named(messages.devis_coffret, 'Bonjour Chocolie, je souhaite un devis pour : {nom}, avec notre logo.', c.nom))}" aria-label="${line(cmd)} ${line(c.nom)} sur WhatsApp">${line(cmd)}</a>
         </div>
       </li>`;
 };
 const noel = saison.decor_noel !== false, asIs = m => m, journal = articles.length > 0;
+const cadeauxHref = lien(menu.cadeaux_lien, wa('Bonjour Chocolie, je souhaite offrir des chocolats en cadeau.')), generalHref = wa('Bonjour Chocolie, je souhaite passer une commande.');
+const liens = (list, a, z) => (journal ? `${a}/journal/">${line(or(menu.journal, 'Journal'))}${z}` : '') + list.map(p => `${a}${p.url}">${line(p.nom)}${z}`).join('');
+const reseau = k => { const v = str(contact[k]); return /^https?:\/\//i.test(v) ? esc(v) : v.includes('.com') ? 'https://' + esc(v) : `https://www.${k}.com/${k === 'tiktok' ? '@' : ''}${encodeURIComponent(v.replace(/^@/, ''))}`; };
+/* photos that may take the place of the ones built into the page */
+const autre = async (p, alt, sizes, where) => { if (!str(p)) return ''; try { return pic(await picture(p), alt, sizes); } catch (e) { warn(`${where} : ${e.message}`); return ''; } };
+const fenetres = [];
+for (const [i, f] of [...[0, 1, 2, 3].map(i => (atelier.fenetres || [])[i] || {}), { photo: atelier.photo, legende: 'Elie Ghazal' }].entries())
+  fenetres[i] = (await autre(f.photo, f.legende, '(max-width: 760px) 46vw, 26vw', 'Atelier')).replace('<img ', '<img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" ');
+let portrait = '';
+try { if (str(histoire.photo) && !readPhoto(histoire.photo).buf.equals(fs.readFileSync('img/histoire-elie-800.webp'))) portrait = await autre(histoire.photo, histoire.description_photo, '(max-width: 760px) 92vw, 470px', 'Histoire'); } catch (e) { warn(`Histoire : ${e.message}`); }
 const fill = {
   'accueil.surtitre': () => line(accueil.surtitre),
   'accueil.titre': () => rich(accueil.titre, '<em>', '</em>'),
   'creations.premier': () => line(court(creations[0])),
   'creations.liste': () => creations.map(p => `
       <li>
-        <a class="card" href="${commander(p.nom)}" aria-label="Commander ${line(p.nom)} sur WhatsApp">
+        <a class="card" href="${commander(p.nom)}" aria-label="${line(cmd)} ${line(p.nom)} sur WhatsApp">
           <span class="card__name" aria-hidden="true"><span>${line(court(p))}</span></span>
           <span class="card__ph">${img(p.base, '(max-width: 760px) 43vw, 24vw', p.description_photo || p.nom)}</span>
           <span class="card__cap"><b>${line(p.nom)}</b><span>${line(p.categorie)}</span></span>
@@ -174,7 +272,7 @@ const fill = {
               <h3>${line(c.nom)}</h3>
               <p>${line(c.texte)}</p>
               <div class="acts">
-                <a class="order cta cta--s nappe" href="${commander(c.nom)}">Commander</a>
+                <a class="order cta cta--s nappe" href="${commander(c.nom)}">${line(cmd)}</a>
                 <button class="turn" type="button">Retourner</button>
               </div>
             </div>
@@ -189,36 +287,86 @@ const fill = {
   'histoire.accroche': () => line(histoire.accroche),
   'histoire.texte': () => str(histoire.texte).split(/\r?\n\s*\r?\n/).filter(p => p.trim()).map(p => `\n          <p>${line(p)}</p>`).join(''),
   'histoire.signature': () => line(histoire.signature),
-  'journal.lien': () => journal ? '\n    <a href="/journal/">Journal</a>' : '',
-  'journal.menu': () => journal ? '\n        <li><a class="big" href="/journal/">Journal</a></li>' : ''
+  'journal.lien': () => liens(enHaut, '\n    <a href="', '</a>'),
+  'journal.pied': () => liens(enBas, '\n    <a href="', '</a>'),
+  'journal.menu': () => liens(enHaut, '\n        <li><a class="big" href="', '</a></li>'),
+  'styles': () => (accueilBlocs ? cssLink('sections/journal/journal.css') : '') + (plus ? cssLink('sections/pages/pages.css') : ''),
+  'menu.accueil': () => line(or(menu.accueil, 'Accueil')),
+  'menu.creations': () => line(or(menu.creations, 'Créations')),
+  'menu.cadeaux': () => `<a href="${cadeauxHref}">${line(or(menu.cadeaux, 'Cadeaux'))}</a>`,
+  'menu.cadeaux_tel': () => `<a class="big" href="${cadeauxHref}">${line(or(menu.cadeaux, 'Cadeaux'))}</a>`,
+  'menu.histoire': () => line(or(menu.histoire, 'Notre histoire')),
+  'menu.contact': () => line(or(menu.contact, 'Contact')),
+  'menu.commander': () => `<a class="cta nappe bar__cta" href="${generalHref}" aria-label="${line(cmdLong)}">${line(cmd)}</a>`,
+  'menu.commander_long': () => line(cmdLong),
+  'accueil.bouton': () => line(or(accueil.bouton, 'Découvrir les créations')),
+  'accueil.blocs': () => accueilBlocs ? `\n  <div class="pg pg--accueil" data-theme="light" data-bg="paper" data-solid>${accueilBlocs}\n  </div>\n` : '',
+  'creations.surtitre': () => line(collection.surtitre),
+  'creations.titre': () => line(or(collection.titre, 'Nos créations')),
+  'creations.astuce': () => line(collection.astuce),
+  'creations.lien': () => `<a class="link arrow" href="${lien(collection.bouton_lien, CATALOGUE)}">${line(or(collection.bouton, 'Toutes les créations'))}</a>`,
+  'saison.bouton': () => `<a class="cta nappe nappe--blanc cta--s" href="${lien(saison.bouton_lien, CATALOGUE)}">${line(or(saison.bouton, 'Voir la collection'))}</a>`,
+  'saison.astuce': m => str(saison.astuce) === m.replace(/<[^>]+>/g, '') ? m : line(saison.astuce),
+  'cadeaux.bouton': () => line(or(cadeaux.bouton, 'Demander un devis')),
+  'atelier.titre': () => hl(atelier.titre),
+  'atelier.texte': () => line(atelier.texte),
+  ...Object.fromEntries([0, 1, 2, 3].map(i => [`atelier.legende${i + 1}`, () => line((atelier.fenetres || [])[i]?.legende)])),
+  ...Object.fromEntries([0, 1, 2, 3, 4].map(i => [`atelier.image${i + 1}`, m => fenetres[i] || m])),
+  'atelier.citation': () => (str(atelier.citation) ? `<q>${line(atelier.citation)}</q>` : '') + (str(atelier.source) ? `<small>${rich(atelier.source, '', '')}</small>` : ''),
+  'histoire.nom': () => line(or(menu.histoire, 'Notre histoire')),
+  'histoire.photo': m => portrait || m,
+  'histoire.bouton': () => line(or(histoire.bouton, 'Suivre sur Instagram')),
+  'introuvable.titre': () => line(or(introuvable.titre, 'Cette page a fondu.')),
+  'introuvable.texte': () => line(introuvable.texte),
+  'contact.reseaux': () => [['facebook', 'Facebook'], ['tiktok', 'TikTok']].filter(([k]) => str(contact[k])).map(([k, n]) => `<a href="${reseau(k)}">${n}</a>`).join(''),
+  'contact.infos': () => str(contact.adresse) || str(contact.horaires) ? `\n  <p class="pied__infos">${[contact.adresse, contact.horaires].filter(str).map(t => `<span>${line(t)}</span>`).join('')}</p>` : ''
 };
 const seen = new Set();
-let page = fs.readFileSync('index.html', 'utf8').replace(/<!--e:([\w.]+)-->([\s\S]*?)<!--\/e-->/g, (_, k, was) => {
-  if (!fill[k]) throw new Error(`index.html : zone inconnue ${k}`);
+const filled = f => fs.readFileSync(f, 'utf8').replace(/<!--e:([\w.]+)-->([\s\S]*?)<!--\/e-->/g, (_, k, was) => {
+  if (!fill[k]) throw new Error(`${f} : zone inconnue ${k}`);
   seen.add(k); return fill[k](was);
 });
+const page404 = filled('404.html');
+let page = filled('index.html');
 for (const k of Object.keys(fill)) if (!seen.has(k)) throw new Error(`index.html : la zone ${k} a disparu`);
-if (!page.includes('<!--bloc:saison-->')) throw new Error('index.html : le bloc saison a disparu');
-page = saison.visible === false
-  ? page.replace(/<!--bloc:saison-->[\s\S]*?<!--\/bloc:saison-->\n/, '').replace(/<script defer src="\/sections\/saison\/saison\.js[^>]*><\/script>\n/, '')
-  : page.replace(/<!--\/?bloc:saison-->\n/g, '');
+for (const [nom, part] of Object.entries({ saison, cadeaux, atelier })) {
+  if (!page.includes(`<!--bloc:${nom}-->`)) throw new Error(`index.html : le bloc ${nom} a disparu`);
+  page = part.visible === false ? page.replace(new RegExp(`<!--bloc:${nom}-->[\\s\\S]*?<!--/bloc:${nom}-->\\n`), '') : page.replace(new RegExp(`<!--/?bloc:${nom}-->\\n`, 'g'), '');
+}
+if (saison.visible === false) page = page.replace(/<script defer src="\/sections\/saison\/saison\.js[^>]*><\/script>\n/, '');
+
+/* what Google and WhatsApp show: the title, the sentence, the picture */
+const shareImage = async (p, name) => {
+  const { buf } = readPhoto(p), f = `/img/journal/${name}-${hash(buf)}-og.jpg`;
+  write(f, await sharp(buf).rotate().flatten({ background: '#f4eee6' }).resize(1200, 630, { fit: 'cover', position: 'attention' }).jpeg({ quality: 82 }).toBuffer());
+  return f;
+};
+const wasTitle = page.match(/<title>(.*?)<\/title>/)[1], wasDesc = page.match(/<meta name="description" content="(.*?)">/)[1];
+page = page.replaceAll(`>${wasTitle}<`, () => `>${line(or(google.titre, wasTitle))}<`).replaceAll(`content="${wasTitle}"`, () => `content="${line(or(google.titre, wasTitle))}"`)
+  .replaceAll(`content="${wasDesc}"`, () => `content="${line(or(google.description, wasDesc))}"`);
+let OG = '/img/og.jpg';
+if (str(google.photo)) try { OG = await shareImage(google.photo, 'partage'); page = page.replaceAll('/img/og.jpg', OG).replace(/<meta property="og:image:alt"[^>]*>\n/, ''); } catch (e) { warn(`Photo de partage : ${e.message}`); }
 
 const tel = str(contact.whatsapp), digits = tel.replace(/\D/g, '').replace(/^00/, ''), insta = str(contact.instagram).replace(/^.*instagram\.com\//, '').replace(/^@/, '').replace(/[/?].*$/, '');
 if (!/^\d{9,15}$/.test(digits)) throw new Error('Le numéro WhatsApp doit commencer par +242.');
 if (!/^[\w.]+$/.test(insta)) throw new Error("Le nom Instagram n'est pas valable.");
 if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(str(contact.email))) throw new Error("L'adresse e-mail n'est pas valable.");
-const contacts = h => h.replaceAll('242055398169', digits).replaceAll('+242 05 539 8169', esc(tel)).replaceAll('instagram.com/chocolie/', `instagram.com/${insta}/`).replaceAll('contact@maisonchocolie.com', esc(contact.email));
+/* the WhatsApp messages of the fixed buttons */
+const q = t => encodeURIComponent(t).replace(/[()'!*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+const paroles = [['general', 'Bonjour Chocolie, je souhaite passer une commande.'], ['cadeau', 'Bonjour Chocolie, je souhaite offrir des chocolats en cadeau.'],
+  ['devis', 'Bonjour Chocolie, je souhaite un devis pour des coffrets personnalisés (logo, couleurs, emballage, ruban, message).']];
+const speak = h => paroles.reduce((x, [k, d]) => x.replaceAll(`text=${q(d)}"`, () => `text=${q(or(messages[k], d))}"`), h);
+const contacts = h => speak(h).replaceAll('242055398169', digits).replaceAll('+242 05 539 8169', esc(tel)).replaceAll('instagram.com/chocolie/', `instagram.com/${insta}/`).replaceAll('contact@maisonchocolie.com', esc(contact.email));
 write('index.html', contacts(page));
-write('404.html', contacts(fs.readFileSync('404.html', 'utf8')));
+write('404.html', contacts(page404));
 
-/* ---------- journal pages: the bar, the menu, the story and the footer come from the page itself ---------- */
+/* ---------- journal and pages: the bar, the menu, the story and the footer come from the page itself ---------- */
 let map = fs.readFileSync('sitemap.xml', 'utf8');
-if (journal) {
-  const css = hash(fs.readFileSync('sections/journal/journal.css'));
+if (journal || pages.length) {
   const top = page.match(/<header class="bar">[\s\S]*?<\/dialog>/)[0], foot = page.match(/<footer class="pied"[\s\S]*<\/dialog>/)[0];
   const away = h => h.replace(/href="#(main|creations)"( data-glide)?/g, (_, id) => `href="/${id === 'main' ? '' : '#' + id}"`);
   const headTags = page.match(/<link rel="icon"[\s\S]*?(?=<script type="application\/ld\+json">)/)[0]
-    .replace(/<script defer src="\/sections\/(creations|saison|cadeaux|maison)\/[^>]*><\/script>\n/g, '').replace(/<link rel="stylesheet" href="\/sections\/(creations|saison|cadeaux|maison)\/[^>]*>\n/g, '');
+    .replace(/<link rel="stylesheet" href="\/sections\/(journal|pages)\/[^>]*>\n/g, '').replace(/<script defer src="\/sections\/(creations|saison|cadeaux|maison)\/[^>]*><\/script>\n/g, '').replace(/<link rel="stylesheet" href="\/sections\/(creations|saison|cadeaux|maison)\/[^>]*>\n/g, '');
   const shell = ({ url, title, desc, image, type, body, ld }) => contacts(`<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -233,12 +381,11 @@ if (journal) {
 <meta property="og:title" content="${line(title)}">
 <meta property="og:description" content="${line(desc)}">
 <meta property="og:url" content="${SITE}${url}">
-<meta property="og:image" content="${SITE}${image || '/img/og.jpg'}">
+<meta property="og:image" content="${SITE}${image || OG}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-${headTags}<link rel="stylesheet" href="/sections/journal/journal.css?v=${css}">
-${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
+${headTags}${cssLink('sections/journal/journal.css')}${plus ? cssLink('sections/pages/pages.css') : ''}${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 ${away(top)}
@@ -249,10 +396,12 @@ ${away(foot)}
 </body>
 </html>
 `);
-  write('journal/index.html', shell({
-    url: '/journal/', title: 'Journal', type: 'website', desc: 'Nouvelles de la maison, créations et saisons : le journal de Maison Chocolie, chocolat artisanal à Pointe-Noire.',
+  const carnetTitre = or(carnet.titre, 'Journal');
+  if (journal) write('journal/index.html', shell({
+    url: '/journal/', title: carnetTitre, type: 'website', desc: str(carnet.introduction) || 'Nouvelles de la maison, créations et saisons : le journal de Maison Chocolie, chocolat artisanal à Pointe-Noire.',
     body: `  <section class="jr" data-theme="light" aria-labelledby="h-jr">
-    <h1 id="h-jr">Journal</h1>
+    <h1 id="h-jr">${line(carnetTitre)}</h1>${str(carnet.introduction) ? `
+    <p class="lede jr__intro">${line(carnet.introduction)}</p>` : ''}
     <ul class="jr__list">${articles.map((a, i) => `
       <li><a class="jr__item${a.image ? '' : ' jr__item--txt'}" href="${a.url}">${a.image ? `
         <span class="jr__ph">${pic(a.image, '', '(max-width: 760px) 92vw, 44vw', i > 1)}</span>` : ''}
@@ -262,24 +411,38 @@ ${away(foot)}
   </section>` }));
   for (const a of articles) {
     let og = null;
-    if (a.image) { og = `/img/journal/${a.slug}-${hash(readPhoto(a.photo).buf)}-og.jpg`; write(og, await sharp(readPhoto(a.photo).buf).rotate().flatten({ background: '#f4eee6' }).resize(1200, 630, { fit: 'cover', position: 'attention' }).jpeg({ quality: 82 }).toBuffer()); }
+    if (a.image) og = await shareImage(a.photo, a.slug);
     const desc = str(a.resume) || a.html.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155);
     write(`${a.url}index.html`, shell({
       url: a.url, title: str(a.titre), desc, image: og, type: 'article',
-      ld: { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: str(a.titre), datePublished: a.iso, image: SITE + (og || '/img/og.jpg'), url: SITE + a.url, publisher: { '@type': 'Organization', name: 'Maison Chocolie' } },
+      ld: { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: str(a.titre), datePublished: a.iso, image: SITE + (og || OG), url: SITE + a.url, publisher: { '@type': 'Organization', name: 'Maison Chocolie' } },
       body: `  <article class="art" data-theme="light">
     <header class="art__top">
-      <p class="art__back"><a class="link" href="/journal/">Journal</a> <time datetime="${a.iso}">${a.quand}</time></p>
+      <p class="art__back"><a class="link" href="/journal/">${line(carnetTitre)}</a> <time datetime="${a.iso}">${a.quand}</time></p>
       <h1>${line(a.titre)}</h1>${str(a.resume) ? `
       <p class="lede">${line(a.resume)}</p>` : ''}
     </header>${a.image ? `
     <figure class="art__ph">${pic(a.image, a.description_photo || a.titre, '(max-width: 760px) 92vw, 980px', false)}</figure>` : ''}
     <div class="art__body">
 ${a.html}    </div>
-    <p class="art__end"><a class="cta nappe" href="${wa('Bonjour Chocolie, je souhaite passer une commande.')}">Commander sur WhatsApp</a></p>
+    <p class="art__end"><a class="cta nappe" href="${wa('Bonjour Chocolie, je souhaite passer une commande.')}">${line(cmdLong)}</a></p>
   </article>` }));
   }
-  map = map.replace('</urlset>', [{ url: '/journal/', iso: articles[0].iso }, ...articles].map(a => `  <url><loc>${SITE}${a.url}</loc><lastmod>${a.iso}</lastmod></url>\n`).join('') + '</urlset>');
+  for (const p of pages) {
+    const titre = str(p.titre).replace(/\*/g, '');
+    write(`${p.url}index.html`, shell({
+      url: p.url, title: titre, type: 'website', image: p.image ? await shareImage(p.photo, p.slug) : null,
+      desc: str(p.introduction) || p.corps.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155) || titre,
+      body: `  <article class="pg" data-theme="light">
+    <header class="pg__top">${str(p.surtitre) ? `
+      <p class="label">${line(p.surtitre)}</p>` : ''}
+      <h1>${hl(p.titre)}</h1>${str(p.introduction) ? `
+      <p class="lede">${line(p.introduction)}</p>` : ''}
+    </header>${p.image ? `
+    <figure class="pg__ph">${pic(p.image, p.description_photo || titre, '92vw', false)}</figure>` : ''}${p.corps}
+  </article>` }));
+  }
+  map = map.replace('</urlset>', [...(journal ? [{ url: '/journal/', iso: articles[0].iso }, ...articles] : []), ...pages.filter(p => p.menu !== 'non')].map(a => `  <url><loc>${SITE}${a.url}</loc>${a.iso ? `<lastmod>${a.iso}</lastmod>` : ''}</url>\n`).join('') + '</urlset>');
 }
 write('sitemap.xml', map);
-console.log(`OK : ${creations.length} créations, ${articles.length} article(s) en ligne`);
+console.log(`OK : ${creations.length} créations, ${articles.length} article(s), ${pages.length} page(s) en ligne`);

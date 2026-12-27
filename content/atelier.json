@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "titre": "Fait main\nà *Pointe-Noire*.",
+  "texte": "Chocolat Callebaut, une boîte à la fois.",
+  "fenetres": [
+    {
+      "legende": "Le coulage",
+      "photo": ""
+    },
+    {
+      "legende": "Le démoulage",
+      "photo": ""
+    },
+    {
+      "legende": "La dorure",
+      "photo": ""
+    },
+    {
+      "legende": "La mise en boîte",
+      "photo": ""
+    }
+  ],
+  "citation": "Elie Ghazal, le chocolat de prestige made in Congo.",
+  "source": "Les Dépêches du Bassin du Congo\n12 janvier 2024",
+  "photo": ""
+}

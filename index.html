@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="/sections/maison/maison.css?v=6b23e014">
 <link rel="stylesheet" href="/sections/fin/fin.css?v=6b23e015">
 <link rel="stylesheet" href="/sections/histoire/pop.css?v=6b23e014">
-<script>document.documentElement.classList.add('js')</script>
+<!--e:styles--><!--/e--><script>document.documentElement.classList.add('js')</script>
 <script defer src="/vendor/gsap.min.js?v=6b23e014"></script>
 <script defer src="/vendor/ScrollTrigger.min.js?v=6b23e014"></script>
 <script defer src="/vendor/SplitText.min.js?v=6b23e014"></script>
@@ -64,12 +64,12 @@
 <header class="bar">
   <a class="mark" href="#main" data-glide aria-label="Maison Chocolie, accueil"><span class="mark__w" aria-hidden="true">CHOCOLIE</span><span class="mark__s" aria-hidden="true">CHOCOLAT ARTISANAL</span></a>
   <nav class="bar__nav" aria-label="Navigation principale">
-    <a href="#creations" data-glide>Créations</a>
-    <a href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20offrir%20des%20chocolats%20en%20cadeau.">Cadeaux</a>
-    <a href="#histoire" aria-haspopup="dialog" aria-controls="histoire">Notre histoire</a><!--e:journal.lien--><!--/e-->
-    <a href="#contact" data-glide>Contact</a>
+    <a href="#creations" data-glide><!--e:menu.creations-->Créations<!--/e--></a>
+    <!--e:menu.cadeaux--><a href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20offrir%20des%20chocolats%20en%20cadeau.">Cadeaux</a><!--/e-->
+    <a href="#histoire" aria-haspopup="dialog" aria-controls="histoire"><!--e:menu.histoire-->Notre histoire<!--/e--></a><!--e:journal.lien--><!--/e-->
+    <a href="#contact" data-glide><!--e:menu.contact-->Contact<!--/e--></a>
   </nav>
-  <a class="cta nappe bar__cta" href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20passer%20une%20commande." aria-label="Commander sur WhatsApp">Commander</a>
+  <!--e:menu.commander--><a class="cta nappe bar__cta" href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20passer%20une%20commande." aria-label="Commander sur WhatsApp">Commander</a><!--/e-->
   <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><i aria-hidden="true"></i><span>Menu</span></button>
 </header>
 <dialog class="sheet" id="menu" aria-label="Menu" tabindex="-1" data-own>
@@ -80,15 +80,15 @@
   <div class="sheet__pan"><div class="sheet__in">
     <nav aria-label="Menu">
       <ul>
-        <li><a class="big" href="#main">Accueil</a></li>
-        <li><a class="big" href="#creations">Créations</a></li>
-        <li><a class="big" href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20offrir%20des%20chocolats%20en%20cadeau.">Cadeaux</a></li>
-        <li><a class="big" href="#histoire" aria-haspopup="dialog" aria-controls="histoire">Notre histoire</a></li><!--e:journal.menu--><!--/e-->
-        <li><a class="big" href="#contact">Contact</a></li>
+        <li><a class="big" href="#main"><!--e:menu.accueil-->Accueil<!--/e--></a></li>
+        <li><a class="big" href="#creations"><!--e:menu.creations-->Créations<!--/e--></a></li>
+        <li><!--e:menu.cadeaux_tel--><a class="big" href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20offrir%20des%20chocolats%20en%20cadeau.">Cadeaux</a><!--/e--></li>
+        <li><a class="big" href="#histoire" aria-haspopup="dialog" aria-controls="histoire"><!--e:menu.histoire-->Notre histoire<!--/e--></a></li><!--e:journal.menu--><!--/e-->
+        <li><a class="big" href="#contact"><!--e:menu.contact-->Contact<!--/e--></a></li>
       </ul>
     </nav>
     <div class="sheet__foot">
-      <a class="cta nappe" href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20passer%20une%20commande.">Commander sur WhatsApp</a>
+      <a class="cta nappe" href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20passer%20une%20commande."><!--e:menu.commander_long-->Commander sur WhatsApp<!--/e--></a>
       <a class="sheet__ig" href="https://www.instagram.com/chocolie/">Instagram</a>
     </div>
   </div></div>
@@ -100,7 +100,7 @@
       <div class="hero2__copy">
         <p class="label" data-reveal><!--e:accueil.surtitre-->Maison de chocolat artisanal · Congo · Pointe-Noire<!--/e--></p>
         <h1 id="h-hero" data-reveal><!--e:accueil.titre-->L'art d'utiliser le chocolat pour créer le <em>bonheur</em>.<!--/e--></h1>
-        <div class="btns" data-reveal><a class="cta nappe nappe--blanc cta--s" href="#creations" data-glide>Découvrir les créations</a></div>
+        <div class="btns" data-reveal><a class="cta nappe nappe--blanc cta--s" href="#creations" data-glide><!--e:accueil.bouton-->Découvrir les créations<!--/e--></a></div>
       </div>
       <figure class="melt">
         <picture>
@@ -120,11 +120,11 @@
   <section class="sec sec--choc cre cre2" id="creations" data-theme="dark" data-bg="choc" data-solid aria-labelledby="h-cre">
     <div class="cre__head">
       <div>
-        <p class="label mute-d">La collection</p>
-        <h2 id="h-cre" data-split>Nos créations</h2>
+        <p class="label mute-d"><!--e:creations.surtitre-->La collection<!--/e--></p>
+        <h2 id="h-cre" data-split><!--e:creations.titre-->Nos créations<!--/e--></h2>
       </div>
       <div class="cre__tools">
-        <span class="hint">Glissez pour voir</span>
+        <span class="hint"><!--e:creations.astuce-->Glissez pour voir<!--/e--></span>
         <button class="rbtn" type="button" data-dir="-1" aria-label="Création précédente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="rbtn" type="button" data-dir="1" aria-label="Création suivante"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
@@ -197,7 +197,7 @@
     </ul>
     <div class="cre__foot">
       <div class="track" aria-hidden="true"><i></i></div>
-      <a class="link arrow" href="https://wa.me/c/242055398169">Toutes les créations</a>
+      <!--e:creations.lien--><a class="link arrow" href="https://wa.me/c/242055398169">Toutes les créations</a><!--/e-->
     </div>
   </section>
 
@@ -210,7 +210,7 @@
       <p class="label mute-d"><!--e:saison.surtitre-->La saison<!--/e--></p>
       <h2 id="h-saison" data-split><!--e:saison.titre-->Noël 2026<!--/e--></h2>
       <p class="lede"><!--e:saison.texte-->Douceurs, Trésors, Snow Bomb, Cloches. Les créations des fêtes, faites main à Pointe-Noire.<!--/e--></p>
-      <div class="btns"><a class="cta nappe nappe--blanc cta--s" href="https://wa.me/c/242055398169">Voir la collection</a></div>
+      <div class="btns"><!--e:saison.bouton--><a class="cta nappe nappe--blanc cta--s" href="https://wa.me/c/242055398169">Voir la collection</a><!--/e--></div>
     </div>
     <div class="fan-wrap">
       <!--e:saison.cartes--><ul class="fan" aria-label="Collection Noël 2026">
@@ -283,19 +283,20 @@
           </div>
         </li>
       </ul><!--/e-->
-      <p class="fan__hint" aria-hidden="true">Touchez une carte<span> pour la retourner</span></p>
+      <p class="fan__hint" aria-hidden="true"><!--e:saison.astuce-->Touchez une carte<span> pour la retourner</span><!--/e--></p>
     </div>
     <!--e:saison.neige_avant--><canvas class="snow snow--front" aria-hidden="true"></canvas><!--/e-->
   </section>
 <!--/bloc:saison-->
 
+<!--bloc:cadeaux-->
   <section class="sec shop" id="cadeaux" data-theme="light" data-bg="paper" data-solid aria-labelledby="h-cad">
     <div class="shop__top">
       <p class="label"><!--e:cadeaux.surtitre-->Cadeaux d'entreprise<!--/e--></p>
       <h2 id="h-cad" data-split><!--e:cadeaux.titre-->Votre <span class="hl">logo</span>, nos chocolats.<!--/e--></h2>
       <p class="lede"><!--e:cadeaux.texte-->Des chocolats à vos couleurs, dans votre emballage, avec votre ruban, votre message et le logo de votre société. Sans minimum.<!--/e--></p>
       <div class="shop__acts">
-        <a class="cta nappe" href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20un%20devis%20pour%20des%20coffrets%20personnalis%C3%A9s%20%28logo%2C%20couleurs%2C%20emballage%2C%20ruban%2C%20message%29.">Demander un devis</a>
+        <a class="cta nappe" href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20un%20devis%20pour%20des%20coffrets%20personnalis%C3%A9s%20%28logo%2C%20couleurs%2C%20emballage%2C%20ruban%2C%20message%29."><!--e:cadeaux.bouton-->Demander un devis<!--/e--></a>
       </div>
     </div>
     <ul class="shelf"><!--e:cadeaux.coffrets-->
@@ -337,48 +338,51 @@
       </li><!--/e-->
     </ul>
   </section>
+<!--/bloc:cadeaux-->
 
+<!--bloc:atelier-->
   <section class="sec coffret" id="maison" data-theme="light" data-bg="paper" aria-labelledby="h-maison">
     <div class="cof">
       <div class="cof__tray">
         <div class="cof__card">
-          <h2 id="h-maison">Fait main<br>à <span class="hl">Pointe-Noire</span>.</h2>
+          <h2 id="h-maison"><!--e:atelier.titre-->Fait main<br>à <span class="hl">Pointe-Noire</span>.<!--/e--></h2>
           <div class="cof__foot">
-            <p>Chocolat Callebaut, une boîte à la fois.</p>
+            <p><!--e:atelier.texte-->Chocolat Callebaut, une boîte à la fois.<!--/e--></p>
           </div>
         </div>
-        <figure class="win win--coulage"><video data-inview muted loop playsinline preload="none" poster="/video/atelier-coulage.webp" width="640" height="960" aria-hidden="true"><source src="/video/atelier-coulage.mp4" type="video/mp4"></video><figcaption>Le coulage</figcaption></figure>
-        <figure class="win win--demoulage"><video data-inview muted loop playsinline preload="none" poster="/video/atelier-demoulage.webp" width="800" height="1000" aria-hidden="true"><source src="/video/atelier-demoulage.mp4" type="video/mp4"></video><figcaption>Le démoulage</figcaption></figure>
-        <figure class="win win--dorure"><video data-inview muted loop playsinline preload="none" poster="/video/atelier-dorure.webp" width="640" height="960" aria-hidden="true"><source src="/video/atelier-dorure.mp4" type="video/mp4"></video><figcaption>La dorure</figcaption></figure>
-        <figure class="win win--boites"><video data-inview muted loop playsinline preload="none" poster="/video/atelier-boites.webp" width="800" height="1000" aria-hidden="true"><source src="/video/atelier-boites.mp4" type="video/mp4"></video><figcaption>La mise en boîte</figcaption></figure>
-        <figure class="win win--elie"><video data-inview muted loop playsinline preload="none" poster="/video/atelier-elie.webp" width="800" height="1420" aria-hidden="true"><source src="/video/atelier-elie.mp4" type="video/mp4"></video><figcaption><q>Elie Ghazal, le chocolat de prestige made in Congo.</q><small>Les Dépêches du Bassin du Congo<br>12 janvier 2024</small></figcaption></figure>
+        <figure class="win win--coulage"><!--e:atelier.image1--><video data-inview muted loop playsinline preload="none" poster="/video/atelier-coulage.webp" width="640" height="960" aria-hidden="true"><source src="/video/atelier-coulage.mp4" type="video/mp4"></video><!--/e--><figcaption><!--e:atelier.legende1-->Le coulage<!--/e--></figcaption></figure>
+        <figure class="win win--demoulage"><!--e:atelier.image2--><video data-inview muted loop playsinline preload="none" poster="/video/atelier-demoulage.webp" width="800" height="1000" aria-hidden="true"><source src="/video/atelier-demoulage.mp4" type="video/mp4"></video><!--/e--><figcaption><!--e:atelier.legende2-->Le démoulage<!--/e--></figcaption></figure>
+        <figure class="win win--dorure"><!--e:atelier.image3--><video data-inview muted loop playsinline preload="none" poster="/video/atelier-dorure.webp" width="640" height="960" aria-hidden="true"><source src="/video/atelier-dorure.mp4" type="video/mp4"></video><!--/e--><figcaption><!--e:atelier.legende3-->La dorure<!--/e--></figcaption></figure>
+        <figure class="win win--boites"><!--e:atelier.image4--><video data-inview muted loop playsinline preload="none" poster="/video/atelier-boites.webp" width="800" height="1000" aria-hidden="true"><source src="/video/atelier-boites.mp4" type="video/mp4"></video><!--/e--><figcaption><!--e:atelier.legende4-->La mise en boîte<!--/e--></figcaption></figure>
+        <figure class="win win--elie"><!--e:atelier.image5--><video data-inview muted loop playsinline preload="none" poster="/video/atelier-elie.webp" width="800" height="1420" aria-hidden="true"><source src="/video/atelier-elie.mp4" type="video/mp4"></video><!--/e--><figcaption><!--e:atelier.citation--><q>Elie Ghazal, le chocolat de prestige made in Congo.</q><small>Les Dépêches du Bassin du Congo<br>12 janvier 2024</small><!--/e--></figcaption></figure>
       </div>
       <div class="cof__ombre" aria-hidden="true"></div>
       <div class="cof__lid" aria-hidden="true"></div>
     </div>
   </section>
-
+<!--/bloc:atelier-->
+<!--e:accueil.blocs--><!--/e-->
 
 </main>
 <footer class="pied" id="contact" data-theme="light">
   <a class="mark" href="#main" data-glide aria-label="Maison Chocolie, accueil"><span class="mark__w" aria-hidden="true">CHOCOLIE</span><span class="mark__s" aria-hidden="true">CHOCOLAT ARTISANAL</span></a>
   <nav class="pied__nav" aria-label="Sur la page">
-    <a href="#creations" data-glide>Créations</a>
-    <a href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20offrir%20des%20chocolats%20en%20cadeau.">Cadeaux</a>
-    <a href="#histoire" aria-haspopup="dialog" aria-controls="histoire">Notre histoire</a><!--e:journal.lien--><!--/e-->
-    <a href="#contact" data-glide>Contact</a>
+    <a href="#creations" data-glide><!--e:menu.creations-->Créations<!--/e--></a>
+    <!--e:menu.cadeaux--><a href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20offrir%20des%20chocolats%20en%20cadeau.">Cadeaux</a><!--/e-->
+    <a href="#histoire" aria-haspopup="dialog" aria-controls="histoire"><!--e:menu.histoire-->Notre histoire<!--/e--></a><!--e:journal.pied--><!--/e-->
+    <a href="#contact" data-glide><!--e:menu.contact-->Contact<!--/e--></a>
   </nav>
-  <p class="pied__liens"><a href="https://www.instagram.com/chocolie/">Instagram</a><a href="mailto:contact@maisonchocolie.com"><span class="pied__m">contact@maisonchocolie.com</span><span class="pied__e">E-mail</span></a><a href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20passer%20une%20commande.">+242 05 539 8169</a></p>
+  <p class="pied__liens"><a href="https://www.instagram.com/chocolie/">Instagram</a><a href="mailto:contact@maisonchocolie.com"><span class="pied__m">contact@maisonchocolie.com</span><span class="pied__e">E-mail</span></a><a href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20passer%20une%20commande.">+242 05 539 8169</a><!--e:contact.reseaux--><!--/e--></p><!--e:contact.infos--><!--/e-->
   <p class="pied__c">© Maison Chocolie · Site réalisé par <a class="pied__par" href="https://ahos.xyz">ahos.xyz</a></p>
 </footer>
 <dialog class="pop" id="histoire" aria-labelledby="h-hist" tabindex="-1">
   <div class="pop__card">
     <div class="pop__top">
-      <p class="pop__k">Notre histoire</p>
+      <p class="pop__k"><!--e:histoire.nom-->Notre histoire<!--/e--></p>
       <button class="pop__close" type="button"><i aria-hidden="true"></i><span>Fermer</span></button>
     </div>
     <div class="pop__pan"><div class="pop__in">
-      <figure class="hist__ph"><img src="/img/histoire-elie-800.webp" srcset="/img/histoire-elie-480.webp 480w, /img/histoire-elie-800.webp 782w" sizes="(max-width: 760px) 92vw, 470px" width="782" height="859" alt="Elie Ghazal colore un moule à bonbons à l'aérographe." decoding="async"></figure>
+      <figure class="hist__ph"><!--e:histoire.photo--><img src="/img/histoire-elie-800.webp" srcset="/img/histoire-elie-480.webp 480w, /img/histoire-elie-800.webp 782w" sizes="(max-width: 760px) 92vw, 470px" width="782" height="859" alt="Elie Ghazal colore un moule à bonbons à l'aérographe." decoding="async"><!--/e--></figure>
       <div class="hist__txt">
         <h2 id="h-hist"><!--e:histoire.titre-->Du Liban<br>au <span class="hl">Congo</span>.<!--/e--></h2>
         <p class="hist__lead"><!--e:histoire.accroche-->Une histoire de passion, de savoir-faire et de chocolat.<!--/e--></p>
@@ -388,7 +392,7 @@
           <p>De la création des recettes au design des emballages, chaque détail porte sa signature.</p><!--/e-->
         </div>
         <p class="hist__sign"><!--e:histoire.signature-->Maison Chocolie, une passion qui traverse les frontières.<!--/e--></p>
-        <div class="btns"><a class="cta nappe nappe--blanc cta--s" href="https://www.instagram.com/chocolie/">Suivre sur Instagram</a><button class="pop__fin" type="button">Fermer</button></div>
+        <div class="btns"><a class="cta nappe nappe--blanc cta--s" href="https://www.instagram.com/chocolie/"><!--e:histoire.bouton-->Suivre sur Instagram<!--/e--></a><button class="pop__fin" type="button">Fermer</button></div>
       </div>
     </div></div>
   </div>

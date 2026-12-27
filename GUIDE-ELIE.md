@@ -13,6 +13,19 @@
 
 Sans **Mettre en ligne**, l'article reste un brouillon. Au premier article en ligne, le lien « Journal » apparaît dans le menu du site.
 
+## Créer une page
+1. Ouvrez **Pages**, puis **Nouvelle page**.
+2. Écrivez un titre. Il donne l'adresse : « Mariages » devient maisonchocolie.com/mariages/.
+3. Ajoutez des blocs : texte, photo et texte, grande photo, galerie, produits à commander, questions, citation, vidéo YouTube, bouton. Vous pouvez les déplacer.
+4. Choisissez où mettre le lien : en haut et en bas du site, en bas seulement, ou nulle part.
+5. Activez **Mettre en ligne**, puis enregistrez.
+
+« Exemple de page » est un brouillon pour essayer.
+
+## Changer les textes et les photos du site
+- **Page d'accueil** : la grande phrase, les créations, la saison, les cadeaux, l'atelier et votre histoire. Vous pouvez cacher la saison, les cadeaux ou l'atelier, et ajouter des blocs en bas de l'accueil.
+- **Réglages** : contact, horaires, réseaux, noms du menu, messages WhatsApp, texte dans Google.
+
 ## Ajouter ou changer un chocolat
 1. Ouvrez **Nos créations**.
 2. Touchez un chocolat pour le modifier, ou ajoutez-en un en bas de la liste.
