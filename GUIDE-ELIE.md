@@ -2,6 +2,8 @@
 
 **Se connecter :** ouvrez https://app.pagescms.org et connectez-vous avec l'adresse e-mail qui a reçu l'invitation, par Google ou par e-mail. Choisissez **chocolie**.
 
+**En français :** touchez votre image de profil, ouvrez les réglages du compte, puis choisissez **Français** dans « Interface language ». C'est à faire une seule fois.
+
 **Enregistrer, c'est publier.** Après avoir enregistré, attendez deux minutes, puis rechargez le site.
 
 ## Écrire un article
