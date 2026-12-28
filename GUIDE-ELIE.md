@@ -30,7 +30,7 @@ Sans **Mettre en ligne**, l'article reste un brouillon. Au premier article en li
 1. Ouvrez **Nos créations**.
 2. Touchez un chocolat pour le modifier, ou ajoutez-en un en bas de la liste.
 3. Remplissez le nom et la photo (en hauteur).
-4. Ajoutez un **Prix** et une **Description** si vous voulez : ils s'affichent sous la photo. Vides, ils n'apparaissent pas.
+4. Ajoutez un **Prix** et une **Description** si vous voulez : ils s'affichent sous la photo. Vides, ils n'apparaissent pas. La description peut être longue (600 caractères) et avoir plusieurs lignes : le site montre le début, puis « Voir plus ».
 5. Enregistrez.
 
 Le bouton de commande WhatsApp se crée tout seul. Pour retirer un chocolat un moment, désactivez **Visible sur le site**.
