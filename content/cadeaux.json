@@ -6,28 +6,9 @@
   "bouton": "Demander un devis",
   "coffrets": [
     {
-      "nom": "Assortiment Prestige",
-      "texte": "Rochers et créations fourrées.",
-      "photo": "/photos/assortiment-prestige.webp",
-      "description_photo": "Un voyage sensoriel où se mêlent le croquant, le fondant et des saveurs uniques, pensées pour les vrais amateurs de chocolat :  • Rocher amande au chocolat noir   • Rocher noisette au chocolat noir   • Rocher pistache au chocolat noir   • Rocher amande au chocolat au lait   • Rocher noisette au chocolat au lait   • Chocolat au lait à la grenadine   • Chocolat au lait à la crêpe dentelle au caramel   • Chocolat au lait à la crème de pistache et feuilletine croustillante   • Chocolat noir à la pâte de pistache,   noix et fleur d’oranger   • Chocolat au lait à la gaufrette et sirop de mélasse •  Chocolat au lait cheesecake craquante"
-    },
-    {
-      "nom": "TrioChic",
-      "texte": "Mini tablettes, trois recettes.",
-      "photo": "/photos/triochic.webp",
-      "description_photo": "Découvrez notre nouvelle boîte de 5 mini tablettes signée Chocolie    - Chocolat au lait aux amandes   - Chocolat gold Zéphyr Caramélisé au    noix de pcan et felir de sel  - Chocolat noir 80% aux fruits sec (pistache,grenade, et grain de citrouille)  Un coffret élégant pour les vrais amateurs de chocolat."
-    },
-    {
-      "nom": "Teddy Bear",
-      "texte": "Trois oursons, trois saveurs.",
-      "photo": "/photos/teddy-bear.webp",
-      "description_photo": "Découvrez notre collection signature de petits oursons en chocolat, imaginée pour vous offrir trois expériences gourmandes uniques dans une seule boîte.  Trois saveurs, trois émotions : • Baklava à la pistache, enrobé de chocolat au lait • Guimauve à la vanille, enrobée de chocolat noir à 80 % • Fruit de la passion et feuilletine, enrobés de chocolat blanc"
-    },
-    {
-      "nom": "Les trésors de Noël",
-      "texte": "Bonbons en chocolat, quatre associations.",
-      "photo": "/photos/tresors-de-noel.webp",
-      "description_photo": "Assortiment de 16 pièces  Un assortiment de neuf bonbons en chocolat, composé de quatre associations gourmandes qui ont chacune leur petit caractère :  Chocolat noir 80 % – Chuao, Venezuela : l'intensité du cacao subtilement associée aux notes aromatiques du café Arabica.  Chocolat blanc – Noix de coco : une douceur délicate et fondante, façon Raffaello.  Zéphyr caramel – Praliné noisette : une alliance généreuse, au cœur crémeux et fondant.  Chocolat au lait – Pistache : une crème de pistache onctueuse accompagnée d'une touche croustillante."
+      "nom": "Coffret Personalisé",
+      "texte": "Un coffret à l'image de votre entreprise",
+      "photo": "/photos/chatgpt-image-dec-28-2026-11-36-00-am.webp"
     }
   ]
 }
