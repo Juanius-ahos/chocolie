@@ -7,9 +7,9 @@
     {
       "nom": "Tablette Pistachio Dubai chocolate",
       "nom_court": "Dubai",
-      "categorie": "8000 FCFA",
+      "prix": "8000 FCFA",
+      "description": "Tablette de chocolat au lait 200g au baklava a la crème de pistache et émiettées de pistache \n",
       "photo": "/photos/dubai-chocolate.webp",
-      "description_photo": "Tablette de chocolat au lait au baklava a la creme de pistache et emiettées de pistache  Tablette 200g",
       "visible": true
     },
     {
