@@ -74,7 +74,7 @@
       "nom": "Les douceurs de Noël",
       "nom_court": "Douceurs",
       "prix": "25000",
-      "description": "Assortiment de 16 boules\nChocolat blanc coco\nChocolat au lait baklava pistache\nZéphyr caramel praline\nChocolat noir café arabica",
+      "description": "Un assortiment de 16 boules chocolatées, imaginées autour de quatre associations gourmandes :\n\n- Chocolat blanc – Coco façon Raffaello : la douceur du chocolat blanc mariée à la délicatesse de la noix de coco.\n\n- Chocolat noir – Café Arabica : l'intensité du chocolat noir relevée par les notes aromatiques du café Arabica.\n\n- Chocolat au lait – Baklava Pistache : une création inspirée des saveurs orientales, associant chocolat au lait et pistache façon baklava.\n\n- Zéphyr caramel – Praliné noisette : le caractère délicat du chocolat Zéphyr caramel associé à la richesse d'un praliné noisette.",
       "photo": "/photos/douceurs-de-noel-16.webp",
       "description_photo": "Un assortiment de 16 boules chocolatées, imaginées autour de quatre associations gourmandes :  - Chocolat blanc – Coco façon Raffaello : la douceur du chocolat blanc mariée à la délicatesse de la noix de coco.  - Chocolat noir – Café Arabica : l'intensité du chocolat noir relevée par les notes aromatiques du café Arabica.  - Chocolat au lait – Baklava Pistache : une création inspirée des saveurs orientales, associant chocolat au lait et pistache façon baklava.  - Zéphyr caramel – Praliné noisette : le caractère délicat du chocolat Zéphyr caramel associé à la richesse d'un praliné noisette.",
       "visible": true
@@ -84,7 +84,7 @@
       "nom_court": "TrioChic",
       "categorie": "Coffret",
       "prix": "11000 FCFA",
-      "description": "5 mini tablettes \nChocolat au lait aux amandes\nZéphyr caramel au noix de pecan et fleur de sel\nChocolat noir 80% aux fruits sec ",
+      "description": "Découvrez notre nouvelle boîte de 5 mini tablettes signée Chocolie \n\n - Chocolat au lait aux amandes \n - Chocolat gold Zéphyr Caramélisé au    noix de pcan et felir de sel\n - Chocolat noir 80% aux fruits sec (pistache,grenade, et grain de citrouille)\n\nUn coffret élégant pour les vrais amateurs de chocolat.",
       "photo": "/photos/triochic.webp",
       "description_photo": "Découvrez notre nouvelle boîte de 5 mini tablettes signée Chocolie    - Chocolat au lait aux amandes   - Chocolat gold Zéphyr Caramélisé au    noix de pcan et felir de sel  - Chocolat noir 80% aux fruits sec (pistache,grenade, et grain de citrouille)  Un coffret élégant pour les vrais amateurs de chocolat.",
       "visible": true
