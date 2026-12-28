@@ -79,19 +79,26 @@ const usable = async (list, where) => {
 };
 
 /* ---------- content ---------- */
-const atelier = json('atelier'), menu = json('menu'), messages = json('messages'), google = json('google'), carnet = json('journal'), introuvable = json('introuvable');
+const atelier = json('atelier'), menu = json('menu'), messages = json('messages'), google = json('google'), carnet = json('journal'), introuvable = json('introuvable'), panier = json('panier');
 const accueil = json('accueil'), saison = json('saison'), cadeaux = json('cadeaux'), histoire = json('histoire'), contact = json('contact');
 const collection = json('creations'), creations = await usable(collection.liste, 'Créations');
 const cartes = await usable(saison.cartes, 'Saison'), coffrets = await usable(cadeaux.coffrets, 'Cadeaux');
 if (creations.length < 3) throw new Error('Il faut au moins 3 créations visibles.');
-if (cadeaux.visible !== false && coffrets.length !== 4) throw new Error('La partie Cadeaux a besoin de 4 coffrets complets.');
-if (saison.visible !== false && cartes.length !== 4) throw new Error('La partie Saison a besoin de 4 cartes complètes.');
+/* the most each section can hold and still look right (same numbers in .pages.yml). More are left out; none hides the section */
+const limite = (list, max, part, nom) => {
+  if (list.length > max) { warn(`${nom} : ${max} au maximum, les suivants ne sont pas affichés.`); list.length = max; }
+  if (!list.length && part.visible !== false) { warn(`${nom} : rien à montrer, la partie est cachée.`); part.visible = false; }
+};
+limite(coffrets, 8, cadeaux, 'Cadeaux');
+limite(cartes, 6, saison, 'Saison');
 const court = p => str(p.nom_court) || str(p.nom);
 const wa = t => `https://wa.me/242055398169?text=${encodeURIComponent(t)}`;
 const CATALOGUE = 'https://wa.me/c/242055398169';
 const named = (t, d, n) => { const m = or(t, d); return m.includes('{nom}') ? m.replaceAll('{nom}', str(n)) : `${m} ${str(n)}`; };
 const commander = n => wa(named(messages.commande, 'Bonjour Chocolie, je souhaite commander : {nom}.', n));
 const cmd = or(menu.commander, 'Commander'), cmdLong = or(menu.commander_long, 'Commander sur WhatsApp');
+/* what the order list needs to know about a chocolate (sections/panier). A price typed in the small line counts too */
+const auPanier = (p, texte = true, devis = false) => panier.actif === false ? '' : ` data-panier="${line(p.nom)}" data-prix="${line(p.prix) || (/^\d[\d\s.]*\s*(F\s?CFA|CFA|XAF|F)$/i.test(str(p.categorie)) ? line(p.categorie) : devis ? 'Sur devis' : '')}" data-photo="${p.base}-400.webp"${texte ? ' data-mot' : ''}${devis ? ' data-devis' : ''}`;
 /* where a button leads: a full address, a page of the site ("mariages" or "/mariages/"), or nothing for the default */
 const lien = (v, d) => {
   const l = str(v);
@@ -163,7 +170,7 @@ const BLOCS = {
   produits: async b => {
     const li = await usable(b.produits, 'Produits');
     if (!li.length) throw new Error('aucun produit complet');
-    return `${head(b)}<ul class="bl__prod">${li.map(p => `<li>${img(p.base, '(max-width: 760px) 46vw, 23vw', p.description_photo || p.nom)}<h3>${line(p.nom)}</h3>${str(p.texte) ? `<p>${line(p.texte)}</p>` : ''}${str(p.prix) ? `<p class="bl__prix">${line(p.prix)}</p>` : ''}<a class="cta cta--s nappe" href="${commander(p.nom)}" aria-label="${line(cmd)} ${line(p.nom)} sur WhatsApp">${line(cmd)}</a></li>`).join('')}</ul>`;
+    return `${head(b)}<ul class="bl__prod">${li.map(p => `<li>${img(p.base, '(max-width: 760px) 46vw, 23vw', p.description_photo || p.nom)}<h3>${line(p.nom)}</h3>${str(p.texte) ? `<p>${line(p.texte)}</p>` : ''}${str(p.prix) ? `<p class="bl__prix">${line(p.prix)}</p>` : ''}<a class="cta cta--s nappe" href="${commander(p.nom)}"${auPanier(p)} aria-label="${line(cmd)} ${line(p.nom)} sur WhatsApp">${line(cmd)}</a></li>`).join('')}</ul>`;
   },
   questions: async b => {
     const q = [];
@@ -217,17 +224,30 @@ const plus = pages.length > 0 || accueilBlocs || ['facebook', 'tiktok', 'adresse
 const sizesTile = [['', '(max-width: 760px) 92vw, (max-width: 1100px) 54vw, 37vw'], ['', '(max-width: 760px) 82vw, (max-width: 1100px) 39vw, 24vw'],
   ['(max-width: 760px)', '(max-width: 1100px) 30vw, 21vw'], ['(max-width: 760px) and (orientation: portrait)', '(max-width: 760px) 92vw, (max-width: 1100px) 30vw, 21vw']];
 const places = ['prestige', 'trio', 'teddy', 'tresors'];   // the four places on the shelf (sections/cadeaux/a.css)
+const prevues = ['assortiment-prestige', 'triochic', 'teddy-bear', 'tresors-de-noel'];   // the photo each place was drawn for
+/* any other photo gives its tile its own colour, that of its top edge, and light words when it is dark */
+const teinte = async p => {
+  const { data } = await sharp(readPhoto(p).buf).rotate().flatten({ background: '#f4eee6' }).resize(400, 600, { fit: 'cover', position: 'attention' }).resize(10, 15, { fit: 'fill' }).toColourspace('srgb').removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const moy = (x0, x1, y0, y1) => { const s = [0, 0, 0]; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) for (let k = 0; k < 3; k++) s[k] += data[(y * 10 + x) * 3 + k]; return s.map(v => Math.round(v / ((x1 - x0) * (y1 - y0)))); };
+  const lum = c => { const [r, g, b] = c.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+  const haut = moy(0, 10, 0, 2), sombre = lum(haut) < .3;
+  /* a middling colour is pushed until the words read on it (contrast 7 and more) */
+  const lisible = c => { for (let i = 0; i < 40 && (sombre ? lum(c) > .07 : lum(c) < .42); i++) c = c.map(v => Math.round(sombre ? v * .93 : v + (255 - v) * .07)); return `rgb(${c.join(' ')})`; };
+  return { style: `--haut:${lisible(haut)}`, sombre };
+};
+const quatre = coffrets.length === 4;
+for (const [i, c] of coffrets.entries()) c.teinte = quatre && c.base === `/img/c/${prevues[i]}` ? null : await teinte(c.photo);
 const tile = (c, i) => {
-  const [media, sizes] = sizesTile[i], image = img(c.base, sizes, c.description_photo || c.nom);
+  const [media, sizes] = quatre ? sizesTile[i] : ['', '(max-width: 760px) 92vw, (max-width: 1100px) 50vw, 34vw'], image = img(c.base, sizes, c.description_photo || c.nom);
   const ph = media ? `<picture><source media="${media}" srcset="${srcset(c.base)}" sizes="82vw" width="800" height="1200">${image}</picture>` : image;
   return `
-      <li class="tile tile--${places[i]}">
+      <li class="tile${quatre ? ` tile--${places[i]}` : ''}${c.teinte ? ` tile--auto${c.teinte.sombre ? ' tile--sombre' : ''}" style="${c.teinte.style}` : ''}">
         <div class="tile__ph">${ph}</div>
         <div class="tile__txt">
           <h3>${line(c.nom)}</h3>
-          <p class="tile__line">${line(c.texte)}</p>
-          <p class="tile__price">${line(c.prix) || 'Sur devis'}</p>
-          <a class="cta cta--s nappe tile__go" href="${wa(named(messages.devis_coffret, 'Bonjour Chocolie, je souhaite un devis pour : {nom}, avec notre logo.', c.nom))}" aria-label="${line(cmd)} ${line(c.nom)} sur WhatsApp">${line(cmd)}</a>
+${str(c.texte) ? `          <p class="tile__line">${line(c.texte)}</p>
+` : ''}          <p class="tile__price">${line(c.prix) || 'Sur devis'}</p>
+          <a class="cta cta--s nappe tile__go" href="${wa(named(messages.devis_coffret, 'Bonjour Chocolie, je souhaite un devis pour : {nom}, avec notre logo.', c.nom))}"${auPanier(c, true, true)} aria-label="${line(cmd)} ${line(c.nom)} sur WhatsApp">${line(cmd)}</a>
         </div>
       </li>`;
 };
@@ -237,21 +257,32 @@ const liens = (list, a, z) => (journal ? `${a}/journal/">${line(or(menu.journal,
 const reseau = k => { const v = str(contact[k]); return /^https?:\/\//i.test(v) ? esc(v) : v.includes('.com') ? 'https://' + esc(v) : `https://www.${k}.com/${k === 'tiktok' ? '@' : ''}${encodeURIComponent(v.replace(/^@/, ''))}`; };
 /* photos that may take the place of the ones built into the page */
 const autre = async (p, alt, sizes, where) => { if (!str(p)) return ''; try { return pic(await picture(p), alt, sizes); } catch (e) { warn(`${where} : ${e.message}`); return ''; } };
+const dansLaCase = async (p, alt) => (await autre(p, alt, '(max-width: 760px) 46vw, 26vw', 'Atelier')).replace('<img ', '<img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" ');
+const elie = await dansLaCase(atelier.photo, 'Elie Ghazal');
+/* the compartments of the box: each holds its photo, or the film chosen for it. The film goes with its caption when he moves or deletes one */
+const FILMS = { coulage: [640, 960], demoulage: [800, 1000], dorure: [640, 960], boites: [800, 1000] };
+const cases = (atelier.fenetres || []).filter(Boolean), sansFilm = cases.length === 4 && cases.every(f => f.film === undefined);   // saved before the films had names
 const fenetres = [];
-for (const [i, f] of [...[0, 1, 2, 3].map(i => (atelier.fenetres || [])[i] || {}), { photo: atelier.photo, legende: 'Elie Ghazal' }].entries())
-  fenetres[i] = (await autre(f.photo, f.legende, '(max-width: 760px) 46vw, 26vw', 'Atelier')).replace('<img ', '<img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" ');
+for (const [i, f] of cases.entries()) {
+  const film = sansFilm ? Object.keys(FILMS)[i] : str(f.film), photo = await dansLaCase(f.photo, f.legende || 'Dans l\'atelier');
+  if (!photo && !Object.hasOwn(FILMS, film)) { warn(`Atelier : « ${str(f.legende) || '?'} » n'est pas affiché (ni photo, ni vidéo).`); continue; }
+  const [w, h] = FILMS[film] || [];
+  fenetres.push({ legende: str(f.legende), film: photo ? '' : film, vue: photo || `<video data-inview muted loop playsinline preload="none" poster="/video/atelier-${film}.webp" width="${w}" height="${h}" aria-hidden="true"><source src="/video/atelier-${film}.mp4" type="video/mp4"></video>` });
+}
+if (fenetres.length > 5) { warn('Atelier : 5 cases au maximum, les suivantes ne sont pas affichées.'); fenetres.length = 5; }
 let portrait = '';
 try { if (str(histoire.photo) && !readPhoto(histoire.photo).buf.equals(fs.readFileSync('img/histoire-elie-800.webp'))) portrait = await autre(histoire.photo, histoire.description_photo, '(max-width: 760px) 92vw, 470px', 'Histoire'); } catch (e) { warn(`Histoire : ${e.message}`); }
 const fill = {
   'accueil.surtitre': () => line(accueil.surtitre),
   'accueil.titre': () => rich(accueil.titre, '<em>', '</em>'),
   'creations.premier': () => line(court(creations[0])),
-  'creations.liste': () => creations.map(p => `
+  'creations.liste': () => creations.map((p, i) => `
       <li>
-        <a class="card" href="${commander(p.nom)}" aria-label="${line(cmd)} ${line(p.nom)} sur WhatsApp">
+        <a class="card" href="${commander(p.nom)}"${auPanier(p, false)} aria-label="${line(cmd)} ${line(p.nom)} sur WhatsApp"${str(p.description) || str(p.prix) ? ` aria-describedby="cre-${i}"` : ''}>
           <span class="card__name" aria-hidden="true"><span>${line(court(p))}</span></span>
-          <span class="card__ph">${img(p.base, '(max-width: 760px) 43vw, 24vw', p.description_photo || p.nom)}</span>
-          <span class="card__cap"><b>${line(p.nom)}</b><span>${line(p.categorie)}</span></span>
+          <span class="card__ph">${img(p.base, '(max-width: 760px) 43vw, 24vw', p.description_photo || p.nom)}${panier.actif === false ? '' : '<span class="card__add" aria-hidden="true"></span>'}</span>
+          <span class="card__cap"><b>${line(p.nom)}</b><span>${line(p.categorie)}</span></span>${str(p.description) || str(p.prix) ? `
+          <span class="card__plus" id="cre-${i}">${str(p.prix) ? `<b>${line(p.prix)}</b>` : ''}${str(p.description) ? `<span>${line(p.description)}</span>` : ''}</span>` : ''}
         </a>
       </li>`).join(''),
   'saison.surtitre': () => line(saison.surtitre),
@@ -260,7 +291,7 @@ const fill = {
   'saison.neige_fond': m => noel ? m : '',
   'saison.neige_avant': m => noel ? m : '',
   'saison.neige_script': m => noel ? m : '<style>.saison2 .fan__front figcaption::before,.saison2 .fan__back h3::before{display:none!important}</style>',
-  'saison.cartes': () => `<ul class="fan" aria-label="Collection ${line(str(saison.titre).replace(/\*/g, ''))}">${cartes.map(c => `
+  'saison.cartes': () => `<ul class="fan${cartes.length > 4 ? ' fan--plus' : ''}" aria-label="Collection ${line(str(saison.titre).replace(/\*/g, ''))}">${cartes.map(c => `
         <li class="fan__card">
           <div class="fan__inner">
             <figure class="fan__face fan__front">
@@ -272,7 +303,7 @@ const fill = {
               <h3>${line(c.nom)}</h3>
               <p>${line(c.texte)}</p>
               <div class="acts">
-                <a class="order cta cta--s nappe" href="${commander(c.nom)}">${line(cmd)}</a>
+                <a class="order cta cta--s nappe" href="${commander(c.nom)}"${auPanier({ ...creations.find(p => str(p.nom) === str(c.nom)), ...c })}>${line(cmd)}</a>
                 <button class="turn" type="button">Retourner</button>
               </div>
             </div>
@@ -282,6 +313,7 @@ const fill = {
   'cadeaux.surtitre': () => line(cadeaux.surtitre),
   'cadeaux.titre': () => hl(cadeaux.titre),
   'cadeaux.texte': () => line(cadeaux.texte),
+  'cadeaux.etagere': () => `<ul class="shelf${quatre ? '' : ` shelf--libre shelf--${coffrets.length}`}">`,
   'cadeaux.coffrets': () => coffrets.map(tile).join(''),
   'histoire.titre': () => hl(histoire.titre),
   'histoire.accroche': () => line(histoire.accroche),
@@ -310,9 +342,26 @@ const fill = {
   'cadeaux.bouton': () => line(or(cadeaux.bouton, 'Demander un devis')),
   'atelier.titre': () => hl(atelier.titre),
   'atelier.texte': () => line(atelier.texte),
-  ...Object.fromEntries([0, 1, 2, 3].map(i => [`atelier.legende${i + 1}`, () => line((atelier.fenetres || [])[i]?.legende)])),
-  ...Object.fromEntries([0, 1, 2, 3, 4].map(i => [`atelier.image${i + 1}`, m => fenetres[i] || m])),
+  'atelier.boite': () => `<div class="cof__tray cof__tray--${fenetres.length}">`,
+  'atelier.fenetres': () => fenetres.map((f, i) => `
+        <figure class="win win--c${i + 1}${f.film ? ` win--${f.film}` : ''}">${f.vue}${f.legende ? `<figcaption${f.legende.length > 16 ? ' class="long"' : ''}>${line(f.legende)}</figcaption>` : ''}</figure>`).join(''),
+  'atelier.elie': m => elie || m,
   'atelier.citation': () => (str(atelier.citation) ? `<q>${line(atelier.citation)}</q>` : '') + (str(atelier.source) ? `<small>${rich(atelier.source, '', '')}</small>` : ''),
+  'panier': () => panier.actif === false ? '' : `<button class="panier-btn" type="button" aria-haspopup="dialog" aria-controls="panier" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8.5h14l-1.1 11H6.1zM8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></button>
+<p class="panier-dit" role="status"></p>
+<dialog class="panier" id="panier" aria-labelledby="h-panier" data-own data-lenis-prevent data-tel="242055398169" data-titre="${line(or(panier.titre, 'Votre commande'))}" data-ajouter="${line(or(panier.ajouter, 'Ajouter'))}" data-message="${line(or(panier.message, 'Bonjour Chocolie, je souhaite commander :'))}">
+  <div class="panier__haut"><h2 id="h-panier">${line(or(panier.titre, 'Votre commande'))}</h2><button class="panier__ferme" type="button">Fermer</button></div>
+  <div class="panier__corps">
+    <ul class="panier__liste"></ul>
+    <p class="panier__rien">Votre commande est vide.</p>
+    <label class="panier__note">Précisions (facultatif)<textarea rows="3" maxlength="400" placeholder="${line(or(panier.note, 'Votre nom, la date souhaitée, livraison ou retrait...'))}"></textarea></label>
+  </div>
+  <div class="panier__bas">
+    <p class="panier__total"></p>
+    <a class="cta nappe panier__envoi" href="https://wa.me/242055398169" target="_blank" rel="noopener">${line(or(panier.envoyer, 'Envoyer sur WhatsApp'))}</a>
+    <button class="panier__vider" type="button">Vider la commande</button>
+  </div>
+</dialog>`,
   'histoire.nom': () => line(or(menu.histoire, 'Notre histoire')),
   'histoire.photo': m => portrait || m,
   'histoire.bouton': () => line(or(histoire.bouton, 'Suivre sur Instagram')),

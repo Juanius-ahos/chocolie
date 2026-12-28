@@ -84,7 +84,7 @@
     }
   }
 
-  /* ---------- La saison: four cards arrive stacked and fan open; each turns over ---------- */
+  /* ---------- La saison: the cards (one to six) arrive stacked and fan open; each turns over ---------- */
   const fan = $('.fan');
   if (fan) {
     const cards = $$('.fan__card', fan), n = cards.length;
@@ -93,9 +93,13 @@
     const spot = i => {
       const t = i - (n - 1) / 2, r = rest(), w = r.offsetWidth, h = r.offsetHeight;
       // a phone gets a 2x2 cluster (fits one screen, every caption stays clear); wider screens get the open fan
-      return fan.clientWidth < 560 || phone()
-        ? { x: (i % 2 ? 1 : -1) * w * 0.47, y: (i < 2 ? -1 : 1) * h * 0.52, rotation: (i % 2 ? 1 : -1) * (i < 2 ? -3.5 : 3.5) }
-        : { x: t * w * 0.76, y: Math.abs(t) * h * 0.07, rotation: t * 7 };
+      // five or six cards stand in rows on every screen, so each name stays clear; the last row is centred
+      const cols = n > 4 && !phone() ? 3 : fan.clientWidth < 560 || phone() ? 2 : 0;
+      if (cols) {
+        const rows = Math.ceil(n / cols), row = Math.floor(i / cols), m = row < rows - 1 ? cols : n - cols * row, c = i % cols - (m - 1) / 2;
+        return { x: c * w * 0.94, y: (row - (rows - 1) / 2) * h * 1.04, rotation: m > 1 ? c / ((m - 1) / 2) * (row % 2 ? 3.5 : -3.5) : 0 };
+      }
+      return { x: t * w * 0.76, y: Math.abs(t) * h * 0.07, rotation: t * 7 };
     };
     let scrub = null;
     if (reduce) {
