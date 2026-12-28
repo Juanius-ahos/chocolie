@@ -10,6 +10,7 @@
       "prix": "8000 FCFA",
       "description": "Tablette de chocolat au lait 200g au baklava a la crème de pistache et émiettées de pistache \n",
       "photo": "/photos/dubai-chocolate.webp",
+      "description_photo": "Tablette de chocolat au lait 200g au baklava a la crème de pistache et émiettées de pistache ",
       "visible": true
     },
     {
@@ -18,7 +19,7 @@
       "prix": "20000 FCFA",
       "description": "Assortiment de 16 pièces\ncafé Arabica, noix de coco, praliné noisette et pistache, associant douceur, intensité et croustillant.",
       "photo": "/photos/tresors-de-noel.webp",
-      "description_photo": "Boîte turquoise de bonbons en chocolat aux coques peintes turquoise, rouges, roses et blanches, à côté de grains de café",
+      "description_photo": "Assortiment de 16 pièces café Arabica, noix de coco, praliné noisette et pistache, associant douceur, intensité et croustillant.",
       "visible": true
     },
     {
@@ -36,47 +37,57 @@
       "categorie": "Coffret",
       "prix": "25000 FCFA",
       "photo": "/photos/assortiment-prestige.webp",
-      "description_photo": "Coffret bleu canard à compartiments : rochers, bonbons emballés d'or, d'argent et de vert, anneaux roses",
+      "description_photo": "Un voyage sensoriel où se mêlent le croquant, le fondant et des saveurs uniques, pensées pour les vrais amateurs de chocolat",
       "visible": true
     },
     {
       "nom": "Ruby chocolate",
       "nom_court": "Ruby",
       "categorie": "Tablette",
+      "prix": "6000 FCFA",
+      "description": "Un chocolat naturellement fruité, parsemé de baies rouges, cranberry, coco et coco effilées.\n",
       "photo": "/photos/ruby-chocolate.webp",
-      "description_photo": "Tablette de chocolat ruby rose parsemée de baies rouges, de cranberries et de copeaux de coco",
+      "description_photo": "Un chocolat naturellement fruité, parsemé de baies rouges, cranberry, coco et coco effilées. Une bouchée = une explosion de fraîcheur !",
       "visible": true
     },
     {
       "nom": "Les cloches de Noël",
       "nom_court": "Cloches",
       "categorie": "Noël 2026",
+      "prix": "10000 FCFA",
+      "description": "Chocolat noir 80 % au guimauve\nChocolat au lait Baklava pistache",
       "photo": "/photos/cloches-de-noel.webp",
-      "description_photo": "Deux cloches en chocolat à nœud, l'une noire, l'autre au lait, pailletées d'or, dans une boîte blanche sur papier rouge",
+      "description_photo": "Un duo de cloches en chocolat, imaginé pour célébrer Noël avec deux créations gourmandes :  Cloche chocolat noir 80 % : une coque intense de chocolat noir, garnie d'une délicate guimauve moelleuse.  Cloche chocolat au lait – Baklava pistache : une création généreuse inspirée du célèbre Dubai Chocolate, associant pistache et gourmandise façon baklava.",
       "visible": true
     },
     {
       "nom": "Teddy Bear",
       "nom_court": "Teddy",
       "categorie": "Coffret",
+      "prix": "10000 FCFA",
+      "description": "Trois saveurs\n- chocolat au lait mangue passion\n- chocolat noir 80 % guimauve\n- Chocolat blanc cheesecake framboise",
       "photo": "/photos/teddy-bear.webp",
-      "description_photo": "Trois oursons en chocolat, noir, blanc et au lait, dans une boîte blanche",
+      "description_photo": "Découvrez notre collection signature de petits oursons en chocolat, imaginée pour vous offrir trois expériences gourmandes uniques dans une seule boîte.  Trois saveurs, trois émotions : •mango passion fruit, enrobé de chocolat au lait • Guimauve à la vanille, enrobée de chocolat noir à 80 % • Cheesecake framboise, enrobés de chocolat blanc",
       "visible": true
     },
     {
       "nom": "Les douceurs de Noël",
       "nom_court": "Douceurs",
       "categorie": "Noël 2026",
+      "prix": "25000",
+      "description": "Assortiment de 16 boules\nChocolat blanc coco\nChocolat au lait baklava pistache\nZéphyr caramel praline\nChocolat noir café arabica",
       "photo": "/photos/douceurs-de-noel-16.webp",
-      "description_photo": "Boîte turquoise de boules de Noël en chocolat noir, au lait, blanc et caramel, pailletées d'or",
+      "description_photo": "Un assortiment de 16 boules chocolatées, imaginées autour de quatre associations gourmandes :  - Chocolat blanc – Coco façon Raffaello : la douceur du chocolat blanc mariée à la délicatesse de la noix de coco.  - Chocolat noir – Café Arabica : l'intensité du chocolat noir relevée par les notes aromatiques du café Arabica.  - Chocolat au lait – Baklava Pistache : une création inspirée des saveurs orientales, associant chocolat au lait et pistache façon baklava.  - Zéphyr caramel – Praliné noisette : le caractère délicat du chocolat Zéphyr caramel associé à la richesse d'un praliné noisette.",
       "visible": true
     },
     {
       "nom": "TrioChic",
       "nom_court": "TrioChic",
       "categorie": "Coffret",
+      "prix": "11000 FCFA",
+      "description": "5 mini tablettes \nChocolat au lait aux amandes\nZéphyr caramel au noix de pecan et fleur de sel\nChocolat noir 80% aux fruits sec ",
       "photo": "/photos/triochic.webp",
-      "description_photo": "Boîte blanche de mini tablettes de chocolat garnies de fruits secs, à côté d'amandes et de noix de pécan",
+      "description_photo": "Découvrez notre nouvelle boîte de 5 mini tablettes signée Chocolie    - Chocolat au lait aux amandes   - Chocolat gold Zéphyr Caramélisé au    noix de pcan et felir de sel  - Chocolat noir 80% aux fruits sec (pistache,grenade, et grain de citrouille)  Un coffret élégant pour les vrais amateurs de chocolat.",
       "visible": true
     }
   ]
