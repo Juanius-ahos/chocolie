@@ -101,8 +101,8 @@
     const fan = sec.querySelector('.fan'), card = sec.querySelector('.fan__card:not(.is-open)');
     if (fan && card) {
       const f = rel(fan.getBoundingClientRect());
-      const cw = card.offsetWidth, two = fan.clientWidth < 560 || phone();
-      boxes.push({ ...f, t: (f.t + f.b) / 2 - (two ? card.offsetHeight * 1.02 + cw * 0.16 : cw * 0.86) });
+      const cw = card.offsetWidth, n = fan.children.length, cols = n > 4 && !phone() ? 3 : fan.clientWidth < 560 || phone() ? 2 : 0, rows = cols && Math.ceil(n / cols);
+      boxes.push({ ...f, t: (f.t + f.b) / 2 - (cols ? card.offsetHeight * ((rows - 1) * 0.52 + 0.5) + cw * 0.16 : cw * 0.86) });
     }
     let prev = null;
     set.orn.forEach(([x, len, d, kind], i) => {
