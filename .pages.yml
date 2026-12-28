@@ -238,9 +238,21 @@ content:
               - name: categorie
                 label: Petite ligne sous le nom
                 type: string
-                description: 'Par exemple : Tablette, Coffret, ou un prix.'
+                description: 'Par exemple : Tablette, Coffret, Noël 2026.'
                 options:
                   maxlength: 30
+              - name: prix
+                label: Prix
+                type: string
+                description: 'Par exemple : 8000 FCFA. Laissez vide pour ne pas afficher de prix.'
+                options:
+                  maxlength: 20
+              - name: description
+                label: Description
+                type: text
+                description: Une ou deux phrases courtes, visibles sous la photo. Facultatif.
+                options:
+                  maxlength: 130
               - name: photo
                 label: Photo
                 type: image
@@ -249,6 +261,7 @@ content:
               - name: description_photo
                 label: Ce que montre la photo
                 type: string
+                description: Pour Google et les personnes malvoyantes. Ce texte n'est pas visible sur le site.
               - name: visible
                 label: Visible sur le site
                 type: boolean
@@ -303,11 +316,12 @@ content:
             options:
               maxlength: 50
           - name: cartes
-            label: Les 4 cartes
+            label: Cartes
+            description: De 1 à 6. Vous pouvez en ajouter, en supprimer et les déplacer.
             type: object
             list:
-              min: 4
-              max: 4
+              min: 1
+              max: 6
               collapsible:
                 collapsed: true
                 summary: '{index}. {nom}'
@@ -368,11 +382,12 @@ content:
             options:
               maxlength: 32
           - name: coffrets
-            label: Les 4 coffrets
+            label: Coffrets
+            description: De 1 à 8. Vous pouvez en ajouter, en supprimer et les déplacer.
             type: object
             list:
-              min: 4
-              max: 4
+              min: 1
+              max: 8
               collapsible:
                 collapsed: true
                 summary: '{index}. {nom}'
@@ -428,11 +443,12 @@ content:
             options:
               maxlength: 70
           - name: fenetres
-            label: Les 4 petites vidéos
+            label: Petites vidéos et photos
+            description: De 1 à 5. Vous pouvez en ajouter, en supprimer et les déplacer.
             type: object
             list:
-              min: 4
-              max: 4
+              min: 1
+              max: 5
               collapsible:
                 collapsed: true
                 summary: '{index}. {legende}'
@@ -442,10 +458,24 @@ content:
                 type: string
                 options:
                   maxlength: 22
+              - name: film
+                label: Vidéo
+                type: select
+                options:
+                  values:
+                    - value: coulage
+                      label: Le coulage
+                    - value: demoulage
+                      label: Le démoulage
+                    - value: dorure
+                      label: La dorure
+                    - value: boites
+                      label: La mise en boîte
+                description: Laissez vide si vous mettez une photo.
               - name: photo
                 label: Photo
                 type: image
-                description: Laissez vide pour garder la vidéo. Une photo ici la remplace.
+                description: Avec une photo, c'est elle qui s'affiche. Sans photo, c'est la vidéo choisie.
           - name: citation
             label: Citation sur votre vidéo
             type: string
@@ -613,6 +643,46 @@ content:
             type: string
             options:
               maxlength: 28
+      - name: panier
+        label: Panier
+        icon: GridView
+        type: file
+        path: content/panier.json
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: actif
+            label: Utiliser le panier
+            type: boolean
+            default: true
+            description: 'Désactivé : chaque bouton ouvre WhatsApp pour un seul chocolat, comme avant.'
+          - name: ajouter
+            label: Bouton pour ajouter
+            type: string
+            options:
+              maxlength: 12
+          - name: titre
+            label: Titre du panier
+            type: string
+            options:
+              maxlength: 24
+          - name: message
+            label: Début du message WhatsApp
+            type: string
+            description: La liste des chocolats, les quantités et le total s'ajoutent tout seuls.
+            options:
+              maxlength: 120
+          - name: note
+            label: Exemple dans la case Précisions
+            type: string
+            options:
+              maxlength: 80
+          - name: envoyer
+            label: Bouton pour envoyer
+            type: string
+            options:
+              maxlength: 26
       - name: messages
         label: Messages WhatsApp
         icon: Message01
