@@ -3,16 +3,20 @@
   "titre": "Fait main\nà *Pointe-Noire*.",
   "fenetres": [
     {
-      "legende": "Le coulage"
+      "legende": "Le coulage",
+      "film": "coulage"
     },
     {
-      "legende": "Le démoulage"
+      "legende": "Le démoulage",
+      "film": "demoulage"
     },
     {
-      "legende": "La dorure"
+      "legende": "La dorure",
+      "film": "dorure"
     },
     {
-      "legende": "La mise en boîte"
+      "legende": "La mise en boîte",
+      "film": "boites"
     }
   ],
   "citation": "Elie Ghazal, le chocolat de prestige made in Congo.",

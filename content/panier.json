@@ -1,0 +1,8 @@
+{
+  "actif": true,
+  "ajouter": "Ajouter",
+  "titre": "Votre commande",
+  "message": "Bonjour Chocolie, je souhaite commander :",
+  "note": "Votre nom, la date souhaitée, livraison ou retrait...",
+  "envoyer": "Envoyer sur WhatsApp"
+}
