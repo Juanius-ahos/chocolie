@@ -27,13 +27,14 @@
       "prix": "6000 FCFA",
       "description": "bombe en chocolat finement décorée d’un flocon de neige, renfermant la tendresse d’un cœur fondant au marshmallow à l’intérieur",
       "photo": "/photos/snow-bomb.webp",
-      "description_photo": "Sphère en chocolat au lait rayée de chocolat blanc, décorée de flocons de neige en chocolat blanc et de perles",
+      "description_photo": "bombe en chocolat finement décorée d’un flocon de neige, renfermant la tendresse d’un cœur fondant au marshmallow à l’intérieur",
       "visible": true
     },
     {
       "nom": "Assortiment Prestige",
       "nom_court": "Prestige",
       "categorie": "Coffret",
+      "prix": "25000 FCFA",
       "photo": "/photos/assortiment-prestige.webp",
       "description_photo": "Coffret bleu canard à compartiments : rochers, bonbons emballés d'or, d'argent et de vert, anneaux roses",
       "visible": true
