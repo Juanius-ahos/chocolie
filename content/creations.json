@@ -17,18 +17,18 @@
       "nom": "Les trésors de Noël",
       "nom_court": "Trésors",
       "prix": "20000 FCFA",
-      "description": "Assortiment de 16 pièces\ncafé Arabica, noix de coco, praliné noisette et pistache, associant douceur, intensité et croustillant.",
+      "description": "Un assortiment de 16 bonbons en chocolat, composé de quatre associations gourmandes qui ont chacune leur petit caractère :\n\nChocolat noir 80 % – Chuao, Venezuela : l'intensité du cacao subtilement associée aux notes aromatiques du café Arabica.\n\nChocolat blanc – Noix de coco : une douceur délicate et fondante, façon Raffaello.\n\nZéphyr caramel – Praliné noisette : une alliance généreuse, au cœur crémeux et fondant.\n\nChocolat au lait – Pistache : une crème de pistache onctueuse accompagnée d'une touche croustillante.",
       "photo": "/photos/tresors-de-noel.webp",
-      "description_photo": "Assortiment de 16 pièces café Arabica, noix de coco, praliné noisette et pistache, associant douceur, intensité et croustillant.",
+      "description_photo": "Un assortiment de 16 bonbons en chocolat, composé de quatre associations gourmandes qui ont chacune leur petit caractère :  Chocolat noir 80 % – Chuao, Venezuela : l'intensité du cacao subtilement associée aux notes aromatiques du café Arabica.  Chocolat blanc – Noix de coco : une douceur délicate et fondante, façon Raffaello.  Zéphyr caramel – Praliné noisette : une alliance généreuse, au cœur crémeux et fondant.  Chocolat au lait – Pistache : une crème de pistache onctueuse accompagnée d'une touche croustillante.",
       "visible": true
     },
     {
       "nom": "Snow Bomb",
       "nom_court": "Snow Bomb",
       "prix": "6000 FCFA",
-      "description": "bombe en chocolat finement décorée d’un flocon de neige, renfermant la tendresse d’un cœur fondant au marshmallow à l’intérieur",
+      "description": "Une bombe en chocolat finement décorée d’un flocon de neige, renfermant la tendresse d’un cœur fondant au marshmallow à l’intérieur.",
       "photo": "/photos/snow-bomb.webp",
-      "description_photo": "bombe en chocolat finement décorée d’un flocon de neige, renfermant la tendresse d’un cœur fondant au marshmallow à l’intérieur",
+      "description_photo": "Une bombe en chocolat finement décorée d’un flocon de neige, renfermant la tendresse d’un cœur fondant au marshmallow à l’intérieur.",
       "visible": true
     },
     {
@@ -36,8 +36,9 @@
       "nom_court": "Prestige",
       "categorie": "Coffret",
       "prix": "25000 FCFA",
+      "description": "Un voyage sensoriel où se mêlent le croquant, le fondant et des saveurs uniques\n• Rocher amande au chocolat noir  \n• Rocher noisette au chocolat noir  \n• Rocher pistache au chocolat noir  \n• Rocher amande au chocolat au lait  \n• Rocher noisette au chocolat au lait  \n• Chocolat au lait à la grenadine  \n• Chocolat au lait à la crêpe dentelle au caramel  \n• Chocolat au lait à la crème de pistache et feuilletine croustillante  \n• Chocolat noir à la pâte de pistache,   noix et fleur d’oranger  \n• Chocolat au lait à la gaufrette et sirop de mélasse\n• Chocolat au lait cheesecake craquante",
       "photo": "/photos/assortiment-prestige.webp",
-      "description_photo": "Un voyage sensoriel où se mêlent le croquant, le fondant et des saveurs uniques, pensées pour les vrais amateurs de chocolat",
+      "description_photo": "Un voyage sensoriel où se mêlent le croquant, le fondant et des saveurs uniques • Rocher amande au chocolat noir   • Rocher noisette au chocolat noir   • Rocher pistache au chocolat noir   • Rocher amande au chocolat au lait   • Rocher noisette au chocolat au lait   • Chocolat au lait à la grenadine   • Chocolat au lait à la crêpe dentelle au caramel   • Chocolat au lait à la crème de pistache et feuilletine croustillante   • Chocolat noir à la pâte de pistache,   noix et fleur d’oranger   • Chocolat au lait à la gaufrette et sirop de mélasse • Chocolat au lait cheesecake craquante",
       "visible": true
     },
     {
@@ -45,7 +46,7 @@
       "nom_court": "Ruby",
       "categorie": "Tablette",
       "prix": "6000 FCFA",
-      "description": "Un chocolat naturellement fruité, parsemé de baies rouges, cranberry, coco et coco effilées.\n",
+      "description": "Un chocolat naturellement fruité, parsemé de baies rouges, cranberry, coco et coco effilées.\nUne bouchée = une explosion de fraîcheur !",
       "photo": "/photos/ruby-chocolate.webp",
       "description_photo": "Un chocolat naturellement fruité, parsemé de baies rouges, cranberry, coco et coco effilées. Une bouchée = une explosion de fraîcheur !",
       "visible": true
@@ -54,7 +55,7 @@
       "nom": "Les cloches de Noël",
       "nom_court": "Cloches",
       "prix": "10000 FCFA",
-      "description": "Chocolat noir 80 % au guimauve\nChocolat au lait Baklava pistache",
+      "description": "Un duo de cloches en chocolat, imaginé pour célébrer Noël avec deux créations gourmandes :\n\nCloche chocolat noir 80 % : une coque intense de chocolat noir, garnie d'une délicate guimauve moelleuse.\n\nCloche chocolat au lait – Baklava pistache : une création généreuse inspirée du célèbre Dubai Chocolate, associant pistache et gourmandise façon baklava.",
       "photo": "/photos/cloches-de-noel.webp",
       "description_photo": "Un duo de cloches en chocolat, imaginé pour célébrer Noël avec deux créations gourmandes :  Cloche chocolat noir 80 % : une coque intense de chocolat noir, garnie d'une délicate guimauve moelleuse.  Cloche chocolat au lait – Baklava pistache : une création généreuse inspirée du célèbre Dubai Chocolate, associant pistache et gourmandise façon baklava.",
       "visible": true
