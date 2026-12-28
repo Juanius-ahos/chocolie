@@ -24,7 +24,8 @@
     {
       "nom": "Snow Bomb",
       "nom_court": "Snow Bomb",
-      "categorie": "Noël 2026",
+      "prix": "6000 FCFA",
+      "description": "bombe en chocolat finement décorée d’un flocon de neige, renfermant la tendresse d’un cœur fondant au marshmallow à l’intérieur",
       "photo": "/photos/snow-bomb.webp",
       "description_photo": "Sphère en chocolat au lait rayée de chocolat blanc, décorée de flocons de neige en chocolat blanc et de perles",
       "visible": true
