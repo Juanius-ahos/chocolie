@@ -50,6 +50,7 @@
 
 /* straight to WhatsApp, with the box's name in the message: here only its place, its look is bouton/nappe.css */
 .tile__go{margin-top:.55rem}
+.tile h3{overflow-wrap:anywhere}
 .tile--prestige .tile__go{grid-area:1/2/span 2/3;margin:0}
 
 /* tablets: two rows of two, so every name keeps the empty part of its photo */
@@ -92,6 +93,41 @@
   .tile__line{display:none}
   .tile--prestige .tile__line{display:block}
 }
+/* ---------- a photo the shelf was not drawn for ----------
+   The build reads the photo's own colour (--haut, its top edge): it fills the tile around it and
+   lies as a veil under the words, light words when they are dark. So any photo can go in any place. */
+.shelf .tile--auto{background:var(--haut)}
+.tile--auto .tile__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--haut) 6%,color-mix(in srgb,var(--haut) 86%,transparent) 25%,transparent 43%)}
+.tile--sombre,.shelf .tile--sombre{color:var(--cream);--fg:var(--cream);--ring:var(--cream)}
+
+/* ---------- another number of boxes than four (one to eight) ----------
+   Twelve columns. The wide tiles keep their photo on the right, the others fill with it. */
+@media (min-width:761px),(orientation:landscape){
+  .shelf--libre{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:none}
+  .shelf--libre .tile{grid-column:span 4;aspect-ratio:4/5}
+  .shelf--8 .tile,.shelf--7 .tile:nth-child(n+4){grid-column:span 3;aspect-ratio:3/4}
+  .shelf--1 .tile,.shelf--2 .tile,.shelf--5 .tile:nth-child(-n+2){aspect-ratio:auto;height:clamp(18rem,32vw,30rem)}
+  .shelf--2 .tile,.shelf--5 .tile:nth-child(-n+2){grid-column:span 6}
+  .shelf--1 .tile{grid-column:1/-1}
+  /* the button goes to the foot of the tile, so the words leave the photo clear */
+  .shelf--libre .tile__txt{height:100%;box-sizing:border-box}
+  .shelf--libre .tile__go{margin-top:auto}
+}
+@media (min-width:761px) and (max-width:1100px),(max-width:760px) and (orientation:landscape){
+  .shelf--libre .tile,.shelf--libre .tile:nth-child(n){grid-column:span 6;aspect-ratio:4/5;height:auto}
+  .shelf--libre .tile:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:2/1}
+}
+/* the wide ones */
+@media (min-width:1101px){
+  :is(.shelf--1 .tile,.shelf--2 .tile,.shelf--5 .tile:nth-child(-n+2)){background:var(--haut)}
+  :is(.shelf--1 .tile,.shelf--2 .tile,.shelf--5 .tile:nth-child(-n+2)) .tile__ph{left:42%}
+  :is(.shelf--1 .tile,.shelf--2 .tile,.shelf--5 .tile:nth-child(-n+2)) .tile__ph::after{background:linear-gradient(90deg,var(--haut),transparent 34%)}
+}
+@media (min-width:761px) and (max-width:1100px),(max-width:760px) and (orientation:landscape){
+  .shelf--libre .tile:first-child:nth-last-child(odd){background:var(--haut)}
+  .shelf--libre .tile:first-child:nth-last-child(odd) .tile__ph{left:42%}
+  .shelf--libre .tile:first-child:nth-last-child(odd) .tile__ph::after{background:linear-gradient(90deg,var(--haut),transparent 34%)}
+}
 /* the smallest phones: the names fit the two narrow cards */
 @media (max-width:359px){.tile h3{font-size:1.2rem}}
 
@@ -111,6 +147,10 @@
   .shelf .tile{flex:0 0 88%;aspect-ratio:auto;scroll-snap-align:start;scroll-snap-stop:always;color:var(--ink);background:#e2cfbf;--ring:var(--ink)}
   .shelf .tile .tile__ph{-webkit-mask:none;mask:none}
   .shelf .tile .tile__ph img{object-fit:cover;object-position:50% 0}
+  .shelf .tile--auto{background:var(--haut)}
+  .shelf .tile--sombre{color:var(--cream);--ring:var(--cream)}
+  .shelf--1 .tile{flex-basis:100%}
+  .shelf .tile--auto .tile__ph::after{background:linear-gradient(var(--haut) 4%,transparent 22%)}
   .shelf .tile--trio .tile__ph img{object-position:50% 30%}
   .shelf .tile--teddy .tile__ph img{object-position:50% 78%}
   .shelf .tile--tresors .tile__ph img{object-position:50% 62%}
