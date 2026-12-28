@@ -15,7 +15,8 @@
     {
       "nom": "Les trésors de Noël",
       "nom_court": "Trésors",
-      "categorie": "20000 FCFA",
+      "prix": "20000 FCFA",
+      "description": "Assortiment de 16 pièces\ncafé Arabica, noix de coco, praliné noisette et pistache, associant douceur, intensité et croustillant.",
       "photo": "/photos/tresors-de-noel.webp",
       "description_photo": "Boîte turquoise de bonbons en chocolat aux coques peintes turquoise, rouges, roses et blanches, à côté de grains de café",
       "visible": true
