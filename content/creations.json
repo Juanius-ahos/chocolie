@@ -5,7 +5,7 @@
   "bouton": "Toutes les créations",
   "liste": [
     {
-      "nom": "Dubai chocolate",
+      "nom": "Tablette Pistachio Dubai chocolate",
       "nom_court": "Dubai",
       "categorie": "8000 FCFA",
       "photo": "/photos/dubai-chocolate.webp",
@@ -15,7 +15,7 @@
     {
       "nom": "Les trésors de Noël",
       "nom_court": "Trésors",
-      "categorie": "Noël 2026",
+      "categorie": "20000 FCFA",
       "photo": "/photos/tresors-de-noel.webp",
       "description_photo": "Boîte turquoise de bonbons en chocolat aux coques peintes turquoise, rouges, roses et blanches, à côté de grains de café",
       "visible": true
