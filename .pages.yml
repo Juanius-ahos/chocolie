@@ -250,9 +250,9 @@ content:
               - name: description
                 label: Description
                 type: text
-                description: Une ou deux phrases courtes, visibles sous la photo. Facultatif.
+                description: 'Par exemple : combien de pièces, quels goûts, ce qu''il y a à l''intérieur. Vous pouvez aller à la ligne. Un texte long se déplie avec « Voir plus ». Facultatif.'
                 options:
-                  maxlength: 130
+                  maxlength: 600
               - name: photo
                 label: Photo
                 type: image

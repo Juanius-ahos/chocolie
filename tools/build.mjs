@@ -19,6 +19,8 @@ const warn = m => console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : 'W
 const json = f => JSON.parse(fs.readFileSync(`content/${f}.json`, 'utf8').replace(/^\uFEFF/, ''));
 const str = v => (v == null ? '' : String(v)).trim();
 const esc = v => str(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* a description keeps its lines, twelve at most; what follows runs on in the last one, and very long texts are cut at a word */
+const lignes = v => { let t = str(v); if (t.length > 620) t = t.slice(0, 620).replace(/\s+\S*$/, '') + '…'; const l = t.split(/\s*\n\s*/); return [...l.slice(0, 11), l.slice(11).join(' ')].filter(Boolean).map(x => esc(x)).join('<br>'); };
 const line = v => esc(v).replace(/\s*\r?\n\s*/g, ' ');
 const rich = (v, open, close) => esc(v).replace(/\*([^*\n]+)\*/g, `${open}$1${close}`).replace(/\r?\n/g, '<br>');
 const or = (v, d) => str(v) || d;
@@ -281,9 +283,9 @@ const fill = {
         <a class="card" href="${commander(p.nom)}"${auPanier(p, false)} aria-label="${line(cmd)} ${line(p.nom)} sur WhatsApp"${str(p.description) || str(p.prix) ? ` aria-describedby="cre-${i}"` : ''}>
           <span class="card__name" aria-hidden="true"><span>${line(court(p))}</span></span>
           <span class="card__ph">${img(p.base, '(max-width: 760px) 43vw, 24vw', p.description_photo || p.nom)}${panier.actif === false ? '' : '<span class="card__add" aria-hidden="true"></span>'}</span>
-          <span class="card__cap"><b>${line(p.nom)}</b><span>${line(p.categorie)}</span></span>${str(p.description) || str(p.prix) ? `
-          <span class="card__plus" id="cre-${i}">${str(p.prix) ? `<b>${line(p.prix)}</b>` : ''}${str(p.description) ? `<span>${line(p.description)}</span>` : ''}</span>` : ''}
-        </a>
+          <span class="card__cap"><b>${line(p.nom)}</b><span>${line(p.categorie)}</span></span>
+        </a>${str(p.description) || str(p.prix) ? `
+        <div class="card__plus" id="cre-${i}">${str(p.prix) ? `<b>${line(p.prix)}</b>` : ''}${str(p.description) ? `<p>${lignes(p.description)}</p><button class="card__suite" type="button" aria-haspopup="dialog" hidden>Voir plus</button>` : ''}</div>` : ''}
       </li>`).join(''),
   'saison.surtitre': () => line(saison.surtitre),
   'saison.titre': () => hl(saison.titre),

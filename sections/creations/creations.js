@@ -40,6 +40,44 @@
     const m = max();
     if (bar) bar.style.transform = `scaleX(${m > 0 ? 0.12 + 0.88 * row.scrollLeft / m : 1})`;
   };
+  /* long descriptions: four lines under the photo, and Voir plus opens the whole text in a window of its own, so the row
+     never changes height. Measured again when the card's width changes */
+  const longs = items.map(li => li.querySelector('.card__plus')).filter(p => p && p.querySelector('p'));
+  const measure = () => longs.forEach(p => {
+    const t = p.querySelector('p');
+    p.classList.add('is-long');
+    const long = t.scrollHeight > t.clientHeight + 2;
+    p.classList.toggle('is-long', long);
+    p.querySelector('.card__suite').hidden = !long;
+  });
+  let win = null, from = null;
+  const make = () => {
+    win = d.createElement('dialog');
+    win.className = 'fiche'; win.tabIndex = -1; win.setAttribute('aria-labelledby', 'h-fiche'); win.setAttribute('data-lenis-prevent', '');
+    win.innerHTML = '<img class="fiche__ph" alt="" width="800" height="1200"><div class="fiche__txt"><h2 id="h-fiche"></h2><b></b><p></p></div><div class="fiche__bas"><button class="cta nappe" type="button"></button><button class="fiche__ferme" type="button">Fermer</button></div>';
+    d.body.append(win);
+    win.addEventListener('close', () => { if (C.lenis) C.lenis.start(); if (from) from.querySelector('.card__suite').focus({ preventScroll: true }); });
+    win.addEventListener('click', e => {
+      if (e.target === win || e.target.closest('.fiche__ferme')) win.close();
+      else if (e.target.closest('.cta')) { const card = from.closest('li').querySelector('.card'); win.close(); card.click(); }
+    });
+  };
+  if ('HTMLDialogElement' in window) longs.forEach(p => p.querySelector('.card__suite').addEventListener('click', () => {
+    if (!win) make();
+    from = p;
+    const li = p.closest('li'), cart = d.getElementById('panier'), price = p.querySelector('b'), q = s => win.querySelector(s);
+    q('img').src = li.querySelector('.card__ph img').getAttribute('src');
+    q('h2').textContent = li.querySelector('.card__cap b').textContent;
+    q('b').textContent = price ? price.textContent : ''; q('b').hidden = !price;
+    q('p').replaceChildren(...[...p.querySelector('p').childNodes].map(n => n.cloneNode(true)));
+    q('.cta').textContent = cart ? cart.dataset.ajouter : 'Commander';
+    win.showModal(); win.focus({ preventScroll: true }); q('.fiche__txt').scrollTop = 0;
+    if (C.lenis) C.lenis.stop();
+  }));
+  measure();
+  addEventListener('resize', measure);
+  if (d.fonts) d.fonts.ready.then(measure);
+
   let ticking = false;
   const tick = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } };
   row.addEventListener('scroll', tick, { passive: true });
