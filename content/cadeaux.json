@@ -2,36 +2,36 @@
   "visible": true,
   "surtitre": "Cadeaux d'entreprise",
   "titre": "Votre *logo*, nos chocolats.",
-  "texte": "Des chocolats à vos couleurs, dans votre emballage, avec votre ruban, votre message et le logo de votre société. Sans minimum.",
+  "texte": "Des chocolats personnalisés aux couleurs de votre entreprise, présentés dans vos emballages, avec votre ruban, votre message et votre logo. Sans minimum de commande.",
   "bouton": "Demander un devis",
   "coffrets": [
     {
       "nom": "Assortiment Prestige",
       "texte": "Rochers et créations fourrées.",
-      "prix": "Sur devis",
+      "prix": "25000 FCFA",
       "photo": "/photos/assortiment-prestige.webp",
-      "description_photo": "Coffret bleu canard à compartiments : rochers, bonbons emballés d'or, d'argent et de vert, anneaux roses"
+      "description_photo": "Un voyage sensoriel où se mêlent le croquant, le fondant et des saveurs uniques, pensées pour les vrais amateurs de chocolat :  • Rocher amande au chocolat noir   • Rocher noisette au chocolat noir   • Rocher pistache au chocolat noir   • Rocher amande au chocolat au lait   • Rocher noisette au chocolat au lait   • Chocolat au lait à la grenadine   • Chocolat au lait à la crêpe dentelle au caramel   • Chocolat au lait à la crème de pistache et feuilletine croustillante   • Chocolat noir à la pâte de pistache,   noix et fleur d’oranger   • Chocolat au lait à la gaufrette et sirop de mélasse •  Chocolat au lait cheesecake craquante"
     },
     {
       "nom": "TrioChic",
       "texte": "Mini tablettes, trois recettes.",
-      "prix": "Sur devis",
+      "prix": "11000 FCFA",
       "photo": "/photos/triochic.webp",
-      "description_photo": "Boîte blanche de mini tablettes de chocolat garnies de fruits secs, à côté d'amandes et de noix de pécan"
+      "description_photo": "Découvrez notre nouvelle boîte de 5 mini tablettes signée Chocolie    - Chocolat au lait aux amandes   - Chocolat gold Zéphyr Caramélisé au    noix de pcan et felir de sel  - Chocolat noir 80% aux fruits sec (pistache,grenade, et grain de citrouille)  Un coffret élégant pour les vrais amateurs de chocolat."
     },
     {
       "nom": "Teddy Bear",
       "texte": "Trois oursons, trois saveurs.",
-      "prix": "Sur devis",
+      "prix": "10000 FCFA",
       "photo": "/photos/teddy-bear.webp",
-      "description_photo": "Trois oursons en chocolat, noir, blanc et au lait, dans une boîte blanche"
+      "description_photo": "Découvrez notre collection signature de petits oursons en chocolat, imaginée pour vous offrir trois expériences gourmandes uniques dans une seule boîte.  Trois saveurs, trois émotions : • Baklava à la pistache, enrobé de chocolat au lait • Guimauve à la vanille, enrobée de chocolat noir à 80 % • Fruit de la passion et feuilletine, enrobés de chocolat blanc"
     },
     {
       "nom": "Les trésors de Noël",
       "texte": "Bonbons en chocolat, quatre associations.",
-      "prix": "Sur devis",
+      "prix": "20000 FCFA",
       "photo": "/photos/tresors-de-noel.webp",
-      "description_photo": "Boîte turquoise de seize bonbons turquoise, rouges, corail et blancs, posée sur un fond crème"
+      "description_photo": "Assortiment de 16 pièces  Un assortiment de neuf bonbons en chocolat, composé de quatre associations gourmandes qui ont chacune leur petit caractère :  Chocolat noir 80 % – Chuao, Venezuela : l'intensité du cacao subtilement associée aux notes aromatiques du café Arabica.  Chocolat blanc – Noix de coco : une douceur délicate et fondante, façon Raffaello.  Zéphyr caramel – Praliné noisette : une alliance généreuse, au cœur crémeux et fondant.  Chocolat au lait – Pistache : une crème de pistache onctueuse accompagnée d'une touche croustillante."
     }
   ]
 }
