@@ -3,14 +3,13 @@
   "titre": "Nos créations",
   "astuce": "Glissez pour voir",
   "bouton": "Toutes les créations",
-  "bouton_lien": "",
   "liste": [
     {
       "nom": "Dubai chocolate",
       "nom_court": "Dubai",
-      "categorie": "Tablette",
+      "categorie": "8000 FCFA",
       "photo": "/photos/dubai-chocolate.webp",
-      "description_photo": "Tablette de chocolat au lait éclaboussée de blanc, de turquoise et de rouge, cassée sur son cœur de pistache, entourée de pistaches",
+      "description_photo": "Tablette de chocolat au lait au baklava a la creme de pistache et emiettées de pistache  Tablette 200g",
       "visible": true
     },
     {
