@@ -31,11 +31,12 @@
 <link rel="stylesheet" href="/sections/bouton/nappe.css?v=6b23e014">
 <link rel="stylesheet" href="/sections/accueil/accueil.css?v=6b23e014">
 <link rel="stylesheet" href="/sections/menu/menu.css?v=6b23e014">
-<link rel="stylesheet" href="/sections/creations/creations.css?v=6b23e014">
-<link rel="stylesheet" href="/sections/saison/saison.css?v=6b23e014">
-<link rel="stylesheet" href="/sections/cadeaux/a.css?v=6b23e014">
+<link rel="stylesheet" href="/sections/creations/creations.css?v=listes4">
+<link rel="stylesheet" href="/sections/saison/saison.css?v=listes4">
+<link rel="stylesheet" href="/sections/cadeaux/a.css?v=listes4">
 <link rel="stylesheet" href="/sections/cadeaux/reste.css?v=6b23e014">
-<link rel="stylesheet" href="/sections/maison/maison.css?v=6b23e014">
+<link rel="stylesheet" href="/sections/maison/maison.css?v=listes4">
+<link rel="stylesheet" href="/sections/panier/panier.css?v=listes4">
 <link rel="stylesheet" href="/sections/fin/fin.css?v=6b23e015">
 <link rel="stylesheet" href="/sections/histoire/pop.css?v=6b23e014">
 <!--e:styles--><!--/e--><script>document.documentElement.classList.add('js')</script>
@@ -48,15 +49,16 @@
 <script defer src="/vendor/DrawSVGPlugin.min.js?v=6b23e014"></script>
 <script defer src="/vendor/lenis.min.js?v=6b23e014"></script>
 <script defer src="/js/site.js?v=6b23e014"></script>
-<script defer src="/js/parts.js?v=6b23e014"></script>
+<script defer src="/js/parts.js?v=listes4"></script>
 <script defer src="/sections/accueil/accueil.js?v=6b23e014"></script>
 <script defer src="/sections/menu/menu.js?v=6b23e014"></script>
 <script defer src="/sections/creations/creations.js?v=6b23e014"></script>
-<!--e:saison.neige_script--><script defer src="/sections/saison/saison.js?v=6b23e014"></script><!--/e-->
+<!--e:saison.neige_script--><script defer src="/sections/saison/saison.js?v=listes4"></script><!--/e-->
 <script defer src="/sections/cadeaux/a.js?v=6b23e014"></script>
 <script defer src="/sections/maison/maison.js?v=6b23e014"></script>
 <script defer src="/sections/fin/fin.js?v=6b23e014"></script>
 <script defer src="/sections/histoire/pop.js?v=6b23e014"></script>
+<script defer src="/sections/panier/panier.js?v=listes4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Maison Chocolie", "description": "Maison de chocolat artisanal à Pointe-Noire, au Congo. Bonbons, tablettes et coffrets faits main.", "url": "https://maisonchocolie.com/", "image": "https://maisonchocolie.com/img/og.jpg", "logo": "https://maisonchocolie.com/img/icon-512.png", "telephone": "+242055398169", "email": "contact@maisonchocolie.com", "address": {"@type": "PostalAddress", "addressLocality": "Pointe-Noire", "addressCountry": "CG"}, "areaServed": [{"@type": "City", "name": "Pointe-Noire"}, {"@type": "City", "name": "Brazzaville"}], "founder": {"@type": "Person", "name": "Elie Ghazal"}, "sameAs": ["https://www.instagram.com/chocolie/"]}</script>
 </head>
 <body>
@@ -299,7 +301,7 @@
         <a class="cta nappe" href="https://wa.me/242055398169?text=Bonjour%20Chocolie%2C%20je%20souhaite%20un%20devis%20pour%20des%20coffrets%20personnalis%C3%A9s%20%28logo%2C%20couleurs%2C%20emballage%2C%20ruban%2C%20message%29."><!--e:cadeaux.bouton-->Demander un devis<!--/e--></a>
       </div>
     </div>
-    <ul class="shelf"><!--e:cadeaux.coffrets-->
+    <!--e:cadeaux.etagere--><ul class="shelf"><!--/e--><!--e:cadeaux.coffrets-->
       <li class="tile tile--prestige">
         <div class="tile__ph"><img src="/img/c/assortiment-prestige-800.webp" srcset="/img/c/assortiment-prestige-400.webp 400w, /img/c/assortiment-prestige-800.webp 800w, /img/c/assortiment-prestige-1200.webp 1200w" sizes="(max-width: 760px) 92vw, (max-width: 1100px) 54vw, 37vw" width="800" height="1200" alt="Coffret bleu canard à compartiments : rochers, bonbons emballés d'or, d'argent et de vert, anneaux roses" loading="lazy" decoding="async"></div>
         <div class="tile__txt">
@@ -343,18 +345,19 @@
 <!--bloc:atelier-->
   <section class="sec coffret" id="maison" data-theme="light" data-bg="paper" aria-labelledby="h-maison">
     <div class="cof">
-      <div class="cof__tray">
+      <!--e:atelier.boite--><div class="cof__tray cof__tray--4"><!--/e-->
         <div class="cof__card">
           <h2 id="h-maison"><!--e:atelier.titre-->Fait main<br>à <span class="hl">Pointe-Noire</span>.<!--/e--></h2>
           <div class="cof__foot">
             <p><!--e:atelier.texte-->Chocolat Callebaut, une boîte à la fois.<!--/e--></p>
           </div>
         </div>
-        <figure class="win win--coulage"><!--e:atelier.image1--><video data-inview muted loop playsinline preload="none" poster="/video/atelier-coulage.webp" width="640" height="960" aria-hidden="true"><source src="/video/atelier-coulage.mp4" type="video/mp4"></video><!--/e--><figcaption><!--e:atelier.legende1-->Le coulage<!--/e--></figcaption></figure>
-        <figure class="win win--demoulage"><!--e:atelier.image2--><video data-inview muted loop playsinline preload="none" poster="/video/atelier-demoulage.webp" width="800" height="1000" aria-hidden="true"><source src="/video/atelier-demoulage.mp4" type="video/mp4"></video><!--/e--><figcaption><!--e:atelier.legende2-->Le démoulage<!--/e--></figcaption></figure>
-        <figure class="win win--dorure"><!--e:atelier.image3--><video data-inview muted loop playsinline preload="none" poster="/video/atelier-dorure.webp" width="640" height="960" aria-hidden="true"><source src="/video/atelier-dorure.mp4" type="video/mp4"></video><!--/e--><figcaption><!--e:atelier.legende3-->La dorure<!--/e--></figcaption></figure>
-        <figure class="win win--boites"><!--e:atelier.image4--><video data-inview muted loop playsinline preload="none" poster="/video/atelier-boites.webp" width="800" height="1000" aria-hidden="true"><source src="/video/atelier-boites.mp4" type="video/mp4"></video><!--/e--><figcaption><!--e:atelier.legende4-->La mise en boîte<!--/e--></figcaption></figure>
-        <figure class="win win--elie"><!--e:atelier.image5--><video data-inview muted loop playsinline preload="none" poster="/video/atelier-elie.webp" width="800" height="1420" aria-hidden="true"><source src="/video/atelier-elie.mp4" type="video/mp4"></video><!--/e--><figcaption><!--e:atelier.citation--><q>Elie Ghazal, le chocolat de prestige made in Congo.</q><small>Les Dépêches du Bassin du Congo<br>12 janvier 2024</small><!--/e--></figcaption></figure>
+<!--e:atelier.fenetres-->
+        <figure class="win win--c1 win--coulage"><video data-inview muted loop playsinline preload="none" poster="/video/atelier-coulage.webp" width="640" height="960" aria-hidden="true"><source src="/video/atelier-coulage.mp4" type="video/mp4"></video><figcaption>Le coulage</figcaption></figure>
+        <figure class="win win--c2 win--demoulage"><video data-inview muted loop playsinline preload="none" poster="/video/atelier-demoulage.webp" width="800" height="1000" aria-hidden="true"><source src="/video/atelier-demoulage.mp4" type="video/mp4"></video><figcaption>Le démoulage</figcaption></figure>
+        <figure class="win win--c3 win--dorure"><video data-inview muted loop playsinline preload="none" poster="/video/atelier-dorure.webp" width="640" height="960" aria-hidden="true"><source src="/video/atelier-dorure.mp4" type="video/mp4"></video><figcaption>La dorure</figcaption></figure>
+        <figure class="win win--c4 win--boites"><video data-inview muted loop playsinline preload="none" poster="/video/atelier-boites.webp" width="800" height="1000" aria-hidden="true"><source src="/video/atelier-boites.mp4" type="video/mp4"></video><figcaption>La mise en boîte</figcaption></figure><!--/e-->
+        <figure class="win win--elie"><!--e:atelier.elie--><video data-inview muted loop playsinline preload="none" poster="/video/atelier-elie.webp" width="800" height="1420" aria-hidden="true"><source src="/video/atelier-elie.mp4" type="video/mp4"></video><!--/e--><figcaption><!--e:atelier.citation--><q>Elie Ghazal, le chocolat de prestige made in Congo.</q><small>Les Dépêches du Bassin du Congo<br>12 janvier 2024</small><!--/e--></figcaption></figure>
       </div>
       <div class="cof__ombre" aria-hidden="true"></div>
       <div class="cof__lid" aria-hidden="true"></div>
@@ -397,5 +400,6 @@
     </div></div>
   </div>
 </dialog>
+<!--e:panier--><!--/e-->
 </body>
 </html>
