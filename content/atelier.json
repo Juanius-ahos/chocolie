@@ -3,7 +3,7 @@
   "titre": "Fait main\nà *Pointe-Noire*.",
   "fenetres": [
     {
-      "legende": "Le coulage",
+      "legende": "le coulage",
       "film": "coulage"
     },
     {
@@ -19,6 +19,6 @@
       "film": "boites"
     }
   ],
-  "citation": "Elie Ghazal, le chocolat de prestige made in Congo.",
+  "citation": "Elia Ghazal, le chocolat de prestige made in Congo.",
   "source": "Les Dépêches du Bassin du Congo\n12 janvier 2024"
 }
