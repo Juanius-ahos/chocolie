@@ -88,6 +88,15 @@
       "photo": "/photos/triochic.webp",
       "description_photo": "Découvrez notre nouvelle boîte de 5 mini tablettes signée Chocolie    - Chocolat au lait aux amandes   - Chocolat gold Zéphyr Caramélisé au    noix de pcan et felir de sel  - Chocolat noir 80% aux fruits sec (pistache,grenade, et grain de citrouille)  Un coffret élégant pour les vrais amateurs de chocolat.",
       "visible": true
+    },
+    {
+      "nom": "Tablette Zephyr caramel",
+      "nom_court": "Zephyr",
+      "prix": "6.000 FCFA",
+      "description": "Une tablette gourmande qui associe la douceur fondante du chocolat gold zéphyr caramel aux notes fruitées des baies et au croquant des noix de pecan salée.\nUne délicate touche salée équilibre l'ensemble pour une dégustation riche en saveurs et en textures ",
+      "photo": "/photos/zephyr-caramel.png",
+      "description_photo": "Une tablette gourmande qui associe la douceur fondante du chocolat gold zéphyr caramel aux notes fruitées des baies et au croquant des noix de pecan salée. Une délicate touche salée équilibre l'ensemble pour une dégustation riche en saveurs et en textures ",
+      "visible": true
     }
   ]
 }
