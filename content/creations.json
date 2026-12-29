@@ -97,6 +97,14 @@
       "photo": "/photos/zephyr-caramel.png",
       "description_photo": "Une tablette gourmande qui associe la douceur fondante du chocolat gold zéphyr caramel aux notes fruitées des baies et au croquant des noix de pecan salée. Une délicate touche salée équilibre l'ensemble pour une dégustation riche en saveurs et en textures ",
       "visible": true
+    },
+    {
+      "nom": "Tablette Chocolat noir Madagascar",
+      "prix": "6.000 FCFA",
+      "description": "L'élégance du chocolat noir 80% élaboré à partir d'un assemblage sélectionné des meilleurs feves de cacao (West African Madagascar Blend), ce chocolat d'exception est garni de pistaches croquantes; d'amandes torréfiés, de graines de courge et de la touche acidulée d'épine-vinette (zarkash). Une harmonie parfaite de saveurs et de textures.",
+      "photo": "/photos/chocolat-noir-aux-pistaches-et-fruits-rouges.png",
+      "description_photo": "L'élégance du chocolat noir 80% élaboré à partir d'un assemblage sélectionné des meilleurs feves de cacao (West African Madagascar Blend), ce chocolat d'exception est garni de pistaches croquantes; d'amandes torréfiés, de graines de courge et de la touche acidulée d'épine-vinette (zarkash). Une harmonie parfaite de saveurs et de textures.",
+      "visible": true
     }
   ]
 }
