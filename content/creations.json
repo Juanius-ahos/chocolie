@@ -105,6 +105,15 @@
       "photo": "/photos/chocolat-noir-aux-pistaches-et-fruits-rouges.png",
       "description_photo": "L'élégance du chocolat noir 80% élaboré à partir d'un assemblage sélectionné des meilleurs feves de cacao (West African Madagascar Blend), ce chocolat d'exception est garni de pistaches croquantes; d'amandes torréfiés, de graines de courge et de la touche acidulée d'épine-vinette (zarkash). Une harmonie parfaite de saveurs et de textures.",
       "visible": true
+    },
+    {
+      "nom": "Auréa Assortiment 500g",
+      "nom_court": "Auréa ",
+      "prix": "25.000 FCFA",
+      "description": "Une fine coque de chocolat au lait, un cœur de crêpe dentelle délicatement croustillante sublimé par une petite touche de caramel fondant.\nLe parfait équilibre entre croquant, douceur et gourmandise",
+      "photo": "/photos/coffret-dore-de-chocolats-artisanaux.png",
+      "description_photo": "Une fine coque de chocolat au lait, un cœur de crêpe dentelle délicatement croustillante sublimé par une petite touche de caramel fondant. Le parfait équilibre entre croquant, douceur et gourmandise",
+      "visible": true
     }
   ]
 }
